@@ -114,9 +114,14 @@ class SyntheticControl:
         placebo_p = None
         ratios: List[float] = []
         if self.placebo:
-            # in-space placebos: pretend each donor is treated, using other donors as controls
+            # in-space placebos: pretend each donor is treated. The donor pool for a
+            # placebo must come from the *actual* donor columns only: including the
+            # truly treated unit would let every pseudo-treated donor be fitted almost
+            # perfectly through the treated unit's own synthetic combination, which
+            # collapses the placebo distribution onto the treated RMSPE ratio.
+            donor_cols = list(range(1, N))
             for j in range(N - 1):
-                cols = [c for c in range(N) if c != j + 1]
+                cols = [c for c in donor_cols if c != j + 1]
                 Yj = Y[:, cols]
                 wj = self._fit_weights(Yj, self.n_pre)
                 gapj = Yj[:, 0] - Yj[:, 1:] @ wj
