@@ -74,6 +74,69 @@ from .stochastic import (
     worst_case_expected_value,
 )
 from .sim import simulate_flowshop, simulate_inventory_ss, simulate_queue
+from .forecast import (
+    ForecastResult,
+    bias,
+    compare_forecasters,
+    croston,
+    error_summary,
+    holt,
+    holt_winters,
+    mae,
+    mape,
+    mase,
+    moving_average,
+    rmse,
+    rolling_origin_eval,
+    seasonal_naive,
+    ses,
+)
+from .lotsizing import (
+    LotSizingResult,
+    brute_force_lot_sizing,
+    least_unit_cost,
+    lot_for_lot,
+    silver_meal,
+    wagner_whitin,
+)
+from .mrp import MRP, MRPResult, low_level_codes
+from .packing import (
+    PackingResult,
+    best_fit_decreasing,
+    bin_packing_exact,
+    bin_packing_lower_bound,
+    cut_stock,
+    first_fit_decreasing,
+)
+from .project import (
+    CrashingResult,
+    ProjectResult,
+    cpm,
+    crash_project,
+    pert_estimate,
+)
+from .routing import (
+    TSPResult,
+    VRPResult,
+    clarke_wright_savings,
+    distance_matrix,
+    held_karp_exact,
+    mst_lower_bound,
+    nearest_neighbour_tour,
+    path_length,
+    singleton_routes_distance,
+    solve_tsp,
+    sweep_algorithm,
+    two_opt,
+)
+from .location import (
+    KMedianResult,
+    LocationResult,
+    geometric_median,
+    k_median,
+    p_median_exact,
+)
+from .mdp import MDP, MDPResult
 from .queueing import (
     QueueMetrics,
     erlang_c,
@@ -102,4 +165,18 @@ __all__ = [
     "RiskAverseNewsvendorResult", "cvar", "cvar_newsvendor", "cvar_ru", "mean_cvar_frontier",
     "minimax_regret", "risk_averse_frontier", "value_at_risk", "worst_case_expected_value",
     "simulate_flowshop", "simulate_inventory_ss", "simulate_queue",
+    "ForecastResult", "bias", "compare_forecasters", "croston", "error_summary", "holt",
+    "holt_winters", "mae", "mape", "mase", "moving_average", "rmse", "rolling_origin_eval",
+    "seasonal_naive", "ses",
+    "LotSizingResult", "brute_force_lot_sizing", "least_unit_cost", "lot_for_lot",
+    "silver_meal", "wagner_whitin",
+    "MRP", "MRPResult", "low_level_codes",
+    "PackingResult", "best_fit_decreasing", "bin_packing_exact", "bin_packing_lower_bound",
+    "cut_stock", "first_fit_decreasing",
+    "CrashingResult", "ProjectResult", "cpm", "crash_project", "pert_estimate",
+    "TSPResult", "VRPResult", "clarke_wright_savings", "distance_matrix", "held_karp_exact",
+    "mst_lower_bound", "nearest_neighbour_tour", "path_length", "singleton_routes_distance",
+    "solve_tsp", "sweep_algorithm", "two_opt",
+    "KMedianResult", "LocationResult", "geometric_median", "k_median", "p_median_exact",
+    "MDP", "MDPResult",
 ]

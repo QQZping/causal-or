@@ -6,6 +6,29 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-24
+
+### Added
+- `causal_or.ops.forecast`: SES, Holt, Holt-Winters (additive and multiplicative),
+  seasonal naive, moving average, Croston and Syntetos-Boylan SBA; MAE, RMSE, bias,
+  MAPE, MASE; rolling-origin evaluation and forecaster comparison.
+- `causal_or.ops.lotsizing`: exact Wagner-Whitin dynamic programme, Silver-Meal,
+  least-unit-cost and lot-for-lot heuristics, brute-force reference for small horizons.
+- `causal_or.ops.mrp`: low-level codes, multi-level BOM explosion, time-phased netting,
+  safety stock, scheduled receipts, lot-for-lot and fixed lot sizing, past-due
+  exceptions.
+- `causal_or.ops.packing`: first-fit and best-fit decreasing, lower bound, exact
+  branch-and-bound bin packing, 1-D cutting stock with kerf.
+- `causal_or.ops.project`: CPM with total/free float and critical path, PERT
+  three-point analysis with deadline probability, LP time-cost crashing.
+- `causal_or.ops.routing`: Euclidean distances, nearest neighbour, 2-opt, Held-Karp
+  exact TSP, MST lower bound, Clarke-Wright savings and sweep VRP.
+- `causal_or.ops.location`: Weiszfeld geometric median, continuous k-median,
+  exact discrete p-median enumeration.
+- `causal_or.ops.mdp`: discounted MDP value iteration, policy iteration and exact
+  policy evaluation.
+- Dataset `intermittent_demand`; 66 new tests.
+
 ## [1.1.0] - 2026-12-24
 
 ### Added
@@ -259,7 +282,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/QQZping/causal-or/releases/tag/v1.2.0
 [1.1.0]: https://github.com/QQZping/causal-or/releases/tag/v1.1.0
 [1.0.0]: https://github.com/QQZping/causal-or/releases/tag/v1.0.0
 [1.0.0-rc.1]: https://github.com/QQZping/causal-or/releases/tag/v1.0.0-rc.1
