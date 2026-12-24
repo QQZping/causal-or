@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
+### Added
+- `causal_or.causal.did`: canonical 2x2 DiD with HC1 errors (`DiD2x2`), static two-way
+  fixed effects with unit-clustered SE (`TwoWayFixedEffects`), dynamic event study with
+  joint pre-trend Wald test (`event_study`, `EventStudyResult`).
+- `causal_or.causal.iv`: `IV2SLS` with controls, robust first-stage F, partial R2 and
+  weak-instrument flag; `wald_iv_estimate` just-identified ratio estimator.
+- `causal_or.causal.rdd`: local linear RD with triangular/uniform/epanezhnikov/Gaussian
+  kernels, robust sandwich SE, LOOCV bandwidth selection and a density-bunching test.
+- `causal_or.causal.synth`: synthetic control weights on the simplex, pre/post RMSPE,
+  RMSPE ratio and leave-one-out placebo permutation inference.
+- 29 new tests.
+
 ## [0.3.0] - 2026-12-24
 
 ### Added
@@ -65,7 +79,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/QQZping/causal-or/releases/tag/v0.4.0
 [0.3.0]: https://github.com/QQZping/causal-or/releases/tag/v0.3.0
 [0.2.1]: https://github.com/QQZping/causal-or/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/QQZping/causal-or/releases/tag/v0.2.0

@@ -20,6 +20,10 @@ from .outcome import (
 from .matching import NearestNeighborMatching
 from .dr import AIPWEstimator, naive_difference
 from .dml import DoubleMLPLR
+from .did import DiD2x2, EventStudyResult, TwoWayFixedEffects, event_study
+from .iv import IV2SLS, wald_iv_estimate
+from .rdd import LocalLinearRDD, RDResult, bandwidth_loocv, density_balance_test, kernel_weights, local_linear_at
+from .synth import SyntheticControl, SyntheticControlResult
 from .uplift import (
     UpliftModel,
     PolicyValue,
@@ -54,6 +58,20 @@ __all__ = [
     "AIPWEstimator",
     "naive_difference",
     "DoubleMLPLR",
+    "DiD2x2",
+    "EventStudyResult",
+    "TwoWayFixedEffects",
+    "event_study",
+    "IV2SLS",
+    "wald_iv_estimate",
+    "LocalLinearRDD",
+    "RDResult",
+    "bandwidth_loocv",
+    "density_balance_test",
+    "kernel_weights",
+    "local_linear_at",
+    "SyntheticControl",
+    "SyntheticControlResult",
     "UpliftModel",
     "PolicyValue",
     "auuc",
