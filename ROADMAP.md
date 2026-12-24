@@ -3,17 +3,24 @@
 This file records what is intentionally in scope for the 1.0 line and what is left for
 later. For what already exists see [CHANGELOG.md](CHANGELOG.md) and [docs/api.md](docs/api.md).
 
-## In scope for 1.0
+## Delivered through 1.5
 
-- Causal estimation: IPW, matching, regression adjustment, meta-learners, AIPW, DML PLR,
-  DiD (2x2 / TWFE / event study), IV/2SLS, sharp RDD, synthetic control, uplift metrics,
-  policy value, sensitivity analysis, refutation tests, balance diagnostics, PC algorithm.
-- OR: simplex LP, branch-and-bound MILP, network flows, scheduling (single machine, flow
-  shop, job shop), inventory, queueing, reliability, risk measures, discrete-event
-  simulation.
-- Prescriptive: uplift allocation, causal pricing, maintenance scheduling.
-- Evaluation: metrics, three benchmark suites, Markdown report, HTML dashboard, CLI.
-- Documentation: architecture, math notes, tutorials, API overview, ADRs, release notes.
+- **1.0** — causal core (IPW, matching, regression adjustment, meta-learners, AIPW, DML,
+  DiD 2x2/TWFE/event study, IV/2SLS, RDD, synthetic control, uplift, policy value,
+  sensitivity, refutations, diagnostics, PC), OR core (simplex LP, B&B MILP, networks,
+  scheduling, inventory, queueing, reliability, risk, simulation), prescriptive layer,
+  metrics, benchmarks, dashboard, CLI, docs.
+- **1.1** — survival analysis (KM, log-rank, Cox PH, RMST), meta-analysis, power/design
+  with cluster and CUPED, mediation, GPS dose-response, Callaway-Sant'Anna staggered DiD.
+- **1.2** — forecasting (SES, Holt, Holt-Winters, Croston, backtesting), lot sizing
+  (Wagner-Whitin etc.), MRP, packing/cutting stock, CPM/PERT/crashing, TSP/VRP, facility
+  location, MDPs.
+- **1.3** — SPC charts, Nelson rules, process capability, acceptance sampling, DOE
+  (factorial, fractional, CCD, RSM), Crow-AMSAA / Laplace / Duane reliability growth.
+- **1.4** — integration: 20-check extended benchmark, seven new CLI commands, dashboard
+  section 4, examples 09–15.
+- **1.5** — documentation release: math notes for the new layers, API reference update,
+  tutorials 07–09, README and roadmap refresh.
 
 ## Explicitly out of scope (documented limitations, not bugs)
 
@@ -30,14 +37,18 @@ later. For what already exists see [CHANGELOG.md](CHANGELOG.md) and [docs/api.md
 
 ## Possible next steps
 
-- Instrumented causal forest / honest causal trees (`experiment/causal-forest` branch has
-  an unfinished prototype).
-- Reinforcement learning for dynamic scheduling (`experiment/rl-scheduling` branch).
-- Gaussian-process / kernel DML (`experiment/gp-dml` branch).
-- Staggered DiD estimators (Callaway–Sant'Anna, Sun–Abraham).
-- Sensitivity analysis: Oster's delta, matching-based Rosenbaum bounds beyond the sign test.
-- Optional plotting helpers (`viz` extra) for love plots and Qini curves.
-- Packaging: publish to PyPI, add pre-commit hooks.
+- Honest causal forest / kernel DML as first-class estimators (the `experiment/gp-dml`
+  branch shows a 36x RMSE improvement over linear ridge nuisances on a nonlinear PLR DGP;
+  `experiment/causal-forest` records why the naive prototype underperformed).
+- Bayesian optimisation for process set-points (`experiment/bayesopt-setpoints`) and
+  column generation for large cutting-stock instances (`experiment/column-generation`).
+- Dynamic scheduling with learning (`experiment/rl-scheduling` beats SPT but not WSPT on
+  the prototype queue; needs state-dependent control to be interesting).
+- Sun–Abraham interaction-weighted estimator; Oster delta; generalised Rosenbaum bounds.
+- Sensitivity analysis beyond the sign-test bounds; partial identification.
+- Optional plotting helpers (`viz` extra) for love plots, Qini curves, OC curves and
+  control charts.
+- Packaging: publish to PyPI, pre-commit hooks, type checking in CI.
 
 ## Versioning
 

@@ -2,15 +2,16 @@
 
 **Industrial Operations Research x Causal Inference** — a from-scratch Python workbench that
 estimates causal effects from observational plant data and turns them into optimization,
-scheduling, inventory, reliability, pricing and maintenance decisions.
+scheduling, inventory, reliability, quality and maintenance decisions.
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.5.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-289%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-454%20passing-brightgreen.svg)](tests/)
 
-**Status:** v1.0.0 — stable public API for the 1.x line (289 tests, benchmarks regenerated
-at every release). See [CHANGELOG.md](CHANGELOG.md) and [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md).
+**Status:** v1.5.0 — stable public API for the 1.x line (454 tests, benchmarks regenerated
+at every release). See [CHANGELOG.md](CHANGELOG.md) and
+[docs/releases/v1.5.0.md](docs/releases/v1.5.0.md).
 
 ---
 
@@ -22,35 +23,73 @@ avoided, nor how to allocate a limited maintenance budget across a fleet. `causa
 closes that loop in three layers:
 
 ```
-observational data ──► causal layer ──► effect estimates (ATE / CATE / demand curves)
+observational data ──► causal layer ──► effect estimates (ATE / CATE / RMST / demand curves)
                                               │
                                               ▼
                    prescriptive layer  ◄── ops layer (LP/MILP, scheduling, inventory,
-                   allocation, pricing,     queueing, reliability, simulation)
-                   maintenance schedules           │
+                   allocation, pricing,     forecasting, MRP, queueing, reliability,
+                   maintenance schedules    SPC, DOE, routing, project, simulation)
+                                              │
                                               ▼
                                     benchmarks ──► report + HTML dashboard
 ```
 
-- **Causal layer** — propensity scores, IPW, matching, regression adjustment, T/S/X-learners,
-  doubly robust AIPW, double/debiased ML, difference-in-differences (2x2, TWFE, event
-  study), IV/2SLS, regression discontinuity, synthetic control, uplift/Qini metrics, policy
-  value, E-values, Rosenbaum bounds, refutation tests, balance diagnostics, PC discovery.
-- **Operations research layer** — two-phase simplex LP with Bland fallback and duals,
-  branch-and-bound MILP, max-flow/min-cost-flow, transportation, Hungarian assignment,
-  single-machine/flow-shop/job-shop scheduling (Johnson, NEH, Giffler-Thompson, simulated
-  annealing), EOQ/EPQ/newsvendor/(s,S) dynamic programming, M/M/1, M/M/c, M/M/1/K, M/G/1,
-  machine repairman, censored Weibull MLE and PM intervals, VaR/CVaR, CVaR newsvendor LP,
-  minimax regret, discrete-event simulators.
-- **Prescriptive layer** — budget-constrained uplift allocation (fractional knapsack, exact
-  0-1 knapsack DP), causal demand estimation (OLS / 2SLS) with delta-method optimal pricing,
-  multi-period maintenance scheduling with best-fit packing, targeting-vs-blanket evaluation.
-- **Evaluation & reporting** — metrics (PEHE, policy regret, CI coverage), three reproducible
-  benchmark suites, a Markdown report, and a single-file HTML dashboard.
+---
 
-Everything is plain Python on top of numpy/scipy/pandas/scikit-learn/networkx. Every OR
-solver is implemented from first principles and validated in tests against an independent
-reference (HiGHS, exact DP, brute force, closed-form queueing, simulation).
+## What is inside
+
+**Causal inference** (`causal_or.causal`)
+
+- Core identification: propensity model, IPW (Hajek / Horvitz-Thompson), nearest-neighbour
+  matching, regression adjustment (with interactions, delta-method SE), T/S/X-learners,
+  cross-fitted AIPW (ATE/ATT), double/debiased ML (partially linear, continuous dose).
+- Quasi-experiments: 2x2 DiD, TWFE with clustered SE, event study with pre-trend Wald
+  test, 2SLS with weak-instrument diagnostics, local-linear RDD with LOOCV bandwidth and
+  density test, synthetic control with placebo inference, Callaway-Sant'Anna staggered
+  ATT(g,t) with cluster bootstrap.
+- Heterogeneity & decisions: Qini/AUUC/uplift@k, AIPW policy value, mediation analysis
+  (natural direct/indirect effects, optional T*M interaction), GPS dose-response curves.
+- Time-to-event: Kaplan-Meier, Nelson-Aalen, log-rank, RMST and RMST difference, Cox
+  proportional hazards (Breslow ties, analytic Newton-Raphson) — validated against
+  statsmodels.
+- Evidence & design: fixed/random-effects meta-analysis (DerSimonian-Laird), Q/I2/tau2,
+  leave-one-out, Egger's test, risk/odds ratios from 2x2 tables, Cohen's d / Hedges' g,
+  sample-size and power for means/proportions, cluster design effect, CUPED.
+- Robustness: E-values, Rosenbaum bounds, minimum detectable bias, permutation /
+  random-confounder / subset refutations, SMD balance diagnostics, PC structure discovery
+  with Meek rules and SHD.
+
+**Operations research** (`causal_or.ops`)
+
+- Mathematical programming: two-phase simplex (Bland fallback, duals, Beale regression),
+  branch-and-bound MILP, knapsack (B&B + exact DP), facility location, max flow,
+  min-cost flow, transportation, Hungarian assignment.
+- Scheduling: SPT/WSPT/EDD/Moore-Hodgson, LPT, Johnson, NEH, job-shop simulated annealing
+  and Giffler-Thompson (FT06 optimum reached).
+- Inventory & queueing: EOQ/EPQ/backorders, newsvendor (normal/empirical), finite-horizon
+  (s,S) DP, M/M/1, M/M/c (Erlang C), M/M/1/K, M/G/1, machine repairman, optimal staffing.
+- Reliability & risk: censored Weibull MLE, RUL, renewal function, age/block replacement,
+  VaR/CVaR, CVaR newsvendor LP, minimax regret, Crow-AMSAA growth, Laplace and Duane.
+- Planning & logistics: SES/Holt/Holt-Winters/Croston forecasting with rolling-origin
+  backtests, Wagner-Whitin/Silver-Meal/LUC lot sizing, multi-level MRP with netting and
+  past-due exceptions, FFD/BFD/exact bin packing and cutting stock, CPM/PERT/time-cost
+  crashing, TSP (NN, 2-opt, Held-Karp), Clarke-Wright and sweep VRP, geometric median,
+  k-median and exact p-median, discounted MDP value/policy iteration.
+- Quality: X-bar/R, p/c/u, EWMA, CUSUM charts, Nelson rules, Cp/Cpk/Pp/Ppk, acceptance
+  sampling (OC, AOQ/AOQL, ATI, minimal plan design), factorial/fractional/CCD designs with
+  alias structure, response-surface fitting.
+- Simulation: discrete-event M/M/c queue, flow shop with breakdowns, periodic-review (s,S).
+
+**Prescriptive layer** (`causal_or.prescriptive`) — budget-constrained uplift allocation
+(fractional, greedy, exact knapsack DP), causal demand estimation (OLS/2SLS) with
+delta-method optimal pricing, multi-period maintenance scheduling, targeting vs blanket.
+
+**Everything else** — 11 synthetic datasets with ground truth, metrics, three benchmark
+suites plus 20 extended checks, Markdown report, single-file HTML dashboard, `causal-or`
+CLI with 14 subcommands, 15 runnable examples, 9 tutorials, formula notes and 6 ADRs.
+
+All OR solvers are implemented from first principles and validated against an independent
+reference (scipy/HiGHS, exact DP, brute force, closed-form queueing, simulation).
 
 ---
 
@@ -59,7 +98,7 @@ reference (HiGHS, exact DP, brute force, closed-form queueing, simulation).
 ```bash
 git clone https://github.com/QQZping/causal-or.git
 cd causal-or
-pip install -e ".[viz]"          # only numpy, scipy, pandas, scikit-learn, networkx are required
+pip install -e ".[viz]"          # numpy, scipy, pandas, scikit-learn, networkx
 python -m unittest discover -s tests -t . -v
 ```
 
@@ -73,8 +112,13 @@ Python 3.10+.
 
 ```bash
 causal-or demo
-causal-or info
 causal-or estimate --dataset factory_energy --method aipw --n 3000 --refute
+causal-or survival --method cox
+causal-or forecast --dataset demand_series
+causal-or project --target 8
+causal-or mrp
+causal-or spc --shift 2
+causal-or doe
 causal-or optimize --problem pricing --method both --n 6000
 causal-or optimize --problem maintenance --n 5000 --periods 6 --budget 60
 causal-or schedule --instance ft06 --iters 6000 --flowshop
@@ -92,7 +136,6 @@ from causal_or.prescriptive import schedule_maintenance, compare_targeting_vs_bl
 # 1. Confounded plant data with a known truth
 ds = load("factory_energy", n=3000, seed=0)
 X, T, y = ds.as_arrays()
-
 est = AIPWEstimator(estimand="ATE", n_folds=5).fit(X, T, y).estimate()
 print(est.summary())          # ~3.49 vs truth 3.51; naive difference is ~6.59
 
@@ -108,7 +151,7 @@ print(sched.summary())
 print(compare_targeting_vs_blanket(cate, cost, 6, 60.0))
 ```
 
-More in [examples/](examples/) and the tutorials under [docs/tutorials/](docs/tutorials/).
+More in [examples/](examples/) (15 scripts) and [docs/tutorials/](docs/tutorials/) (9 chapters).
 
 ---
 
@@ -117,7 +160,7 @@ More in [examples/](examples/) and the tutorials under [docs/tutorials/](docs/tu
 From `benchmarks/REPORT.md` (seed 0, deterministic; regenerate with
 `python scripts/run_benchmarks.py`):
 
-**Causal estimators on confounded observational data** (5 replications, n=2500):
+**Causal estimators** (5 replications, n=2500):
 
 | dataset | estimator | bias | RMSE | CI coverage |
 | --- | --- | ---: | ---: | ---: |
@@ -137,7 +180,6 @@ From `benchmarks/REPORT.md` (seed 0, deterministic; regenerate with
 | branch-and-bound knapsack vs exact DP | gap 0 |
 | simulated annealing on FT06 (best known 55) | mean makespan 55 |
 | Johnson's rule on 6×2 flow shops | 0 optimality violations |
-| NEH on random 10×5 flow shops | mean gap to lower bound 5.5% |
 | M/M/c simulation vs Erlang-C (Wq) | 1.2% relative error |
 | (s,S) simulation vs long-horizon DP | 1.9% relative error |
 | censored Weibull MLE (beta) | abs error 0.05 |
@@ -155,7 +197,24 @@ From `benchmarks/REPORT.md` (seed 0, deterministic; regenerate with
 controls gives 44.48 (profit ratio 0.953), OLS with controls 42.77 (0.975), IV with controls
 38.26 (0.99999).
 
-Open [`docs/dashboard.html`](docs/dashboard.html) in a browser for the visual version.
+**Extended studies** (20/20 checks pass, section 4 of the report):
+
+| study | check | result |
+| --- | --- | --- |
+| Cox PH on censored trial | abs error hazard ratio | 0.058 |
+| Staggered DiD (Callaway-Sant'Anna) | abs error overall ATT | 0.014 |
+| Forecast backtest (rolling origin) | RMSE ratio Holt-Winters / seasonal naive | 0.886 |
+| Wagner-Whitin lot sizing | max gap vs brute force | 0 |
+| MRP netting | max inventory identity residual | 0 |
+| Bin packing | mean FFD gap to exact optimum | 4.2% |
+| TSP 2-opt | mean gap to Held-Karp exact | 0.08% |
+| VRP Clarke-Wright | distance saved vs singletons | 71.6% |
+| CUSUM | detection delay on 2.5σ shift | 1 subgroup |
+| Factorial DOE | max coefficient error | 0.05 |
+| Crow-AMSAA | abs error beta on simulated NHPP | 0.008 |
+
+Open [`docs/dashboard.html`](docs/dashboard.html) in a browser for the visual version
+(also served at https://qqzping.github.io/causal-or/dashboard.html).
 
 ---
 
@@ -163,27 +222,30 @@ Open [`docs/dashboard.html`](docs/dashboard.html) in a browser for the visual ve
 
 ```
 causal_or/
-  causal/        identification + estimation (base, propensity, matching, outcome, dr, dml,
-                 did, iv, rdd, synth, uplift, sensitivity, refute, diagnostics, discovery)
-  ops/           LP, MILP, networks, scheduling, inventory, queueing, reliability,
-                 stochastic/risk, simulation  (named ops because `or` is a Python keyword)
+  causal/        base, propensity, matching, outcome, dr, dml, did, iv, rdd, synth, uplift,
+                 sensitivity, refute, diagnostics, discovery,
+                 survival, meta, power, mediation, dose_response, staggered
+  ops/           lp, milp, network, scheduling, inventory, queueing, reliability, stochastic,
+                 sim, forecast, lotsizing, mrp, packing, project, routing, location, mdp,
+                 spc, sampling, doe, reliability_growth
   prescriptive/  allocation.py, pricing.py, maintenance.py
-  datasets/      8 synthetic generators with ground truth
-  eval/          metrics.py, benchmark.py
+  datasets/      11 synthetic generators with ground truth
+  eval/          metrics.py, benchmark.py (causal, or, prescriptive, extended)
   report/        dashboard.py (self-contained HTML)
-  cli.py         `causal-or` command line
-tests/           unit tests (unittest) with analytic/brute-force/scipy references
+  cli.py         `causal-or` command line (14 subcommands)
+tests/           454 unit tests (unittest) with analytic / brute-force / scipy references
 docs/
   architecture.md, api.md, adr/0001..0006
-  math/          derivations: causal inference, optimization, scheduling, queueing/inventory,
-                 reliability/stochastic, prescriptive
-  tutorials/     01..06 guided walkthroughs
-  releases/      release notes per version
+  math/          causal-inference, causal-extended, optimization, scheduling,
+                 inventory-queueing, reliability-stochastic, planning-logistics,
+                 quality-doe, prescriptive
+  tutorials/     01..09 guided walkthroughs
+  releases/      release notes v0.1.0 ... v1.5.0
   dashboard.html generated benchmark dashboard
-benchmarks/      REPORT.md + results/*.json
-examples/        8 runnable scripts
+benchmarks/      REPORT.md + results/*.json (causal, or, prescriptive, extended)
+examples/        15 runnable scripts
 scripts/         run_benchmarks.py, build_dashboard.py
-.github/workflows/ci.yml
+.github/workflows/ci.yml, release.yml
 ```
 
 ---
@@ -199,10 +261,13 @@ scripts/         run_benchmarks.py, build_dashboard.py
 | [docs/tutorials/04-prescriptive-loop.md](docs/tutorials/04-prescriptive-loop.md) | maintenance targeting, causal pricing |
 | [docs/tutorials/05-robustness-and-discovery.md](docs/tutorials/05-robustness-and-discovery.md) | SMD, E-values, Rosenbaum, PC algorithm |
 | [docs/tutorials/06-benchmarks-and-cli.md](docs/tutorials/06-benchmarks-and-cli.md) | benchmarks, dashboard, CLI |
+| [docs/tutorials/07-extended-causal.md](docs/tutorials/07-extended-causal.md) | survival, meta-analysis, power, mediation, dose-response, staggered DiD |
+| [docs/tutorials/08-planning-and-logistics.md](docs/tutorials/08-planning-and-logistics.md) | forecasting, lot sizing, MRP, packing, projects, routing, location, MDP |
+| [docs/tutorials/09-quality-and-doe.md](docs/tutorials/09-quality-and-doe.md) | SPC, acceptance sampling, DOE, reliability growth |
 | [docs/math/](docs/math/) | all formulas with pointers to code and tests |
 | [docs/api.md](docs/api.md) | public API by module |
 | [docs/adr/](docs/adr/) | architecture decision records (incl. git flow and release checklist) |
-| [CHANGELOG.md](CHANGELOG.md) | version history v0.1.0 → v1.0.0 |
+| [CHANGELOG.md](CHANGELOG.md) | version history v0.1.0 → v1.5.0 |
 | [ROADMAP.md](ROADMAP.md) | what is intentionally out of scope / future work |
 
 ---
@@ -210,7 +275,7 @@ scripts/         run_benchmarks.py, build_dashboard.py
 ## Testing and reproducibility
 
 ```bash
-make test         # python -m unittest discover -s tests -t . -v
+make test         # python -m unittest discover -s tests -t . -v   (454 tests, ~40 s)
 make bench        # benchmarks/results/*.json + benchmarks/REPORT.md
 make dashboard    # docs/dashboard.html
 make demo         # guided demo through the CLI
@@ -218,20 +283,26 @@ make demo         # guided demo through the CLI
 
 Every stochastic component takes an explicit seed. Benchmarks record the package version,
 UTC timestamp, seed and runtime. `python scripts/run_benchmarks.py --seed 0` reproduces the
-numbers above on a laptop in a few seconds.
+numbers above in a few seconds.
 
 ---
 
 ## Limitations (read before trusting a number)
 
-- **Causal estimators assume conditional ignorability, positivity and consistency.**
-  Diagnostics and refutations probe these assumptions; they cannot prove them. Always pair
-  an estimate with an E-value or Rosenbaum bound.
+- **Causal estimators assume conditional ignorability, positivity and consistency**
+  (Cox PH additionally assumes proportional hazards; Callaway-Sant'Anna assumes parallel
+  trends in pre-periods and no anticipation; GPS dose-response relies on weak
+  unconfoundedness given the treatment model). Diagnostics and refutations probe these
+  assumptions; they cannot prove them. Always pair an estimate with an E-value, a
+  Rosenbaum bound or an event-study pre-trend check.
 - **The OR solvers are teaching-grade.** Dense simplex and depth-first branch-and-bound are
   fine for small/medium instances, not for industrial-scale models; use a dedicated solver
-  for large problems.
-- **Datasets are synthetic and deliberately simple** (linear/Gaussian) so that estimator
-  behaviour is diagnosable. Real plant data needs its own validation.
+  for large problems. Forecasting/DOE/sampling use standard textbook approximations
+  (normal-approximation power, classical OLS, binomial OC curves).
+- **Datasets are synthetic and deliberately simple** (linear/Gaussian, coded factor
+  levels) so that estimator behaviour is diagnosable. Real plant data needs its own
+  validation. MDPs assume known transitions and rewards; the RL/BO experiments live on
+  separate branches and are not part of the API.
 - **The dashboard and benchmarks are deterministic artefacts of the code**; they are
   regenerated at each release and should be treated as part of the release, not as
   independent evidence.
