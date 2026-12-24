@@ -324,6 +324,144 @@ def machine_failures(n_machines: int = 300, seed: int = 0, beta: float = 2.2, et
     )
 
 
+
+def staggered_rollout(
+    n_units: int = 150,
+    n_periods: int = 10,
+    cohorts: Tuple[int, ...] = (4, 7),
+    shares: Optional[Tuple[float, ...]] = None,
+    effect_slope: float = 0.5,
+    noise: float = 0.6,
+    seed: int = 0,
+) -> Dataset:
+    """Panel with staggered adoption: units start treatment at different cohort times.
+
+    The treatment effect grows with exposure: for a unit in cohort ``g`` the effect at
+    period ``t >= g`` is ``effect_slope * (t - g + 1)``; never-treated units keep 0.
+    Outcomes include unit and time fixed effects, so static TWFE is inconsistent under
+    this dynamic heterogeneity while Callaway-Sant'Anna group-time ATTs are identified.
+    """
+    rng = np.random.default_rng(seed)
+    cohorts = tuple(int(g) for g in cohorts)
+    if len(cohorts) == 0:
+        raise ValueError("cohorts must not be empty")
+    if any((g <= 0 or g >= n_periods) for g in cohorts):
+        raise ValueError("cohorts must lie strictly inside the panel periods")
+    if shares is None:
+        treated_share = 0.7
+        shares = tuple(treated_share / len(cohorts) for _ in cohorts)
+    shares = tuple(float(s) for s in shares)
+    if len(shares) != len(cohorts) or any(s < 0 for s in shares) or sum(shares) > 1.0 + 1e-9:
+        raise ValueError("shares must have one non-negative entry per cohort with sum <= 1")
+    probs = list(shares) + [max(0.0, 1.0 - sum(shares))]
+    choices = list(cohorts) + [np.inf]
+    cohort_of = rng.choice(len(choices), size=n_units, p=np.array(probs) / sum(probs))
+    first = np.array([choices[i] for i in cohort_of], dtype=float)
+    unit_fe = rng.normal(scale=1.5, size=n_units)
+    time_fe = np.linspace(0.0, 1.0, n_periods)
+    rows = []
+    att_gt: Dict[Tuple[int, int], float] = {}
+    for i in range(n_units):
+        for t in range(n_periods):
+            treated = 1.0 if (np.isfinite(first[i]) and t >= first[i]) else 0.0
+            effect = 0.0
+            if treated:
+                effect = effect_slope * (t - int(first[i]) + 1)
+                att_gt[(int(first[i]), int(t))] = float(effect)
+            y = 2.0 + unit_fe[i] + time_fe[t] + effect + rng.normal(scale=noise)
+            rows.append((i, t, treated, float(first[i]), y))
+    frame = pd.DataFrame(rows, columns=["unit", "period", "treated", "first_treat", "outcome"])
+    finite = first[np.isfinite(first)]
+    counts = {int(g): int(np.sum(finite == g)) for g in cohorts}
+    total = max(sum(counts.values()), 1)
+    overall = 0.0
+    for g in cohorts:
+        vals = [v for (gg, _), v in att_gt.items() if gg == g]
+        if vals:
+            overall += counts[g] / total * float(np.mean(vals))
+    event: Dict[int, float] = {}
+    for rel in sorted({t - g for (g, t) in att_gt}):
+        nums = [att_gt[(g, g + rel)] * counts[g] for g in cohorts if (g, g + rel) in att_gt]
+        dens = [counts[g] for g in cohorts if (g, g + rel) in att_gt]
+        if dens:
+            event[int(rel)] = float(sum(nums) / sum(dens))
+    truth = {
+        "overall_att": float(overall),
+        "att_gt": att_gt,
+        "event_study": event,
+        "cohorts": cohorts,
+        "cohort_sizes": counts,
+        "effect_slope": float(effect_slope),
+    }
+    return Dataset(
+        name="staggered_rollout",
+        frame=frame,
+        treatment="treated",
+        outcome="outcome",
+        covariates=["unit", "period"],
+        truth=truth,
+        description="Staggered adoption panel with dynamic treatment effects and two-way fixed effects.",
+    )
+
+
+def treated_failures(
+    n_units: int = 500,
+    seed: int = 0,
+    hazard_ratio: float = 0.6,
+    beta_age: float = 0.5,
+    baseline_mean_life: float = 300.0,
+    admin_censor: float = 600.0,
+    loss_followup_mean: float = 1200.0,
+) -> Dataset:
+    """Randomised maintenance programme with time-to-failure outcomes (Cox / RMST).
+
+    Unit ``i`` has an exponential baseline hazard with linear predictor
+    ``log(hazard_ratio) * T + beta_age * age`` (age is standardised). Failures are subject
+    to administrative censoring at ``admin_censor`` and random loss to follow-up.
+    """
+    rng = np.random.default_rng(seed)
+    if hazard_ratio <= 0 or baseline_mean_life <= 0 or admin_censor <= 0 or loss_followup_mean <= 0:
+        raise ValueError("hazard_ratio, baseline_mean_life, admin_censor and loss_followup_mean must be positive")
+    T = (rng.uniform(size=n_units) < 0.5).astype(float)
+    age = rng.normal(size=n_units)
+    criticality = rng.normal(size=n_units)
+    rate0 = 1.0 / baseline_mean_life
+    lp = np.log(hazard_ratio) * T + beta_age * age
+    latent = rng.exponential(scale=1.0, size=n_units) / (rate0 * np.exp(lp))
+    loss = rng.exponential(scale=loss_followup_mean, size=n_units)
+    time = np.minimum(np.minimum(latent, admin_censor), loss)
+    event = (latent <= np.minimum(admin_censor, loss)).astype(int)
+    frame = pd.DataFrame(
+        {
+            "unit": np.arange(n_units),
+            "program": T,
+            "age": age,
+            "criticality": criticality,
+            "time": time,
+            "event": event,
+        }
+    )
+    truth = {
+        "hazard_ratio": float(hazard_ratio),
+        "log_hazard_ratio": float(np.log(hazard_ratio)),
+        "beta_age": float(beta_age),
+        "lambda_control": float(rate0),
+        "trial_duration": float(admin_censor),
+        "censoring_rate": float(1.0 - event.mean()),
+        "n_events": int(event.sum()),
+    }
+    return Dataset(
+        name="treated_failures",
+        frame=frame,
+        treatment="program",
+        outcome="time",
+        covariates=["age", "criticality"],
+        truth=truth,
+        description="Randomised maintenance trial with right-censored time-to-failure outcomes.",
+    )
+
+
+
 GENERATORS = {
     "factory_energy": factory_energy,
     "maintenance_uplift": maintenance_uplift,
@@ -333,6 +471,8 @@ GENERATORS = {
     "synthetic_control_panel": synthetic_control_panel,
     "demand_series": demand_series,
     "machine_failures": machine_failures,
+    "staggered_rollout": staggered_rollout,
+    "treated_failures": treated_failures,
 }
 
 
