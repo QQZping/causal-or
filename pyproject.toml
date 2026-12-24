@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "causal-or"
-version = "0.9.1"
+version = "1.0.0rc1"
 description = "Industrial Operations Research x Causal Inference: estimation, optimization, scheduling, inventory, reliability and prescriptive decision-making."
 readme = "README.md"
 requires-python = ">=3.10"

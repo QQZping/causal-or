@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0-rc.1] - 2026-12-24
+
+### Changed
+- Release candidate for 1.0.0: version metadata frozen at `1.0.0rc1`; no functional
+  changes relative to 0.9.1. Benchmark artefacts, the Markdown report and the dashboard
+  were regenerated with the release-candidate version string.
+
 ## [0.9.1] - 2026-12-24
 
 ### Fixed
@@ -175,7 +182,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.0.0-rc.1...HEAD
+[1.0.0-rc.1]: https://github.com/QQZping/causal-or/releases/tag/v1.0.0-rc.1
 [0.9.1]: https://github.com/QQZping/causal-or/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/QQZping/causal-or/releases/tag/v0.9.0
 [0.8.0]: https://github.com/QQZping/causal-or/releases/tag/v0.8.0
