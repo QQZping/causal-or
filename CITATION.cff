@@ -7,7 +7,7 @@ authors:
     given-names: ""
 repository-code: "https://github.com/QQZping/causal-or"
 license: MIT
-version: 1.5.1
+version: 1.5.2
 keywords:
   - causal inference
   - operations research
