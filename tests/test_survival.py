@@ -3,6 +3,15 @@ import unittest
 import numpy as np
 from scipy import stats
 
+try:  # statsmodels is an optional test dependency used only as an independent reference
+    from statsmodels.duration.hazard_regression import PHReg  # noqa: F401
+    from statsmodels.duration.survfunc import SurvfuncRight, survdiff  # noqa: F401
+
+    HAS_STATSMODELS = True
+except Exception:  # pragma: no cover - exercised only on minimal installs
+    HAS_STATSMODELS = False
+
+
 from causal_or.causal import (
     CoxPH,
     cox_ph,
@@ -28,6 +37,7 @@ def _surv_data(n=800, seed=0, hr=0.55, beta_age=0.4, censor_rate=0.002):
 
 
 class TestKaplanMeier(unittest.TestCase):
+    @unittest.skipUnless(HAS_STATSMODELS, "statsmodels is an optional test dependency")
     def test_matches_statsmodels(self):
         from statsmodels.duration.survfunc import SurvfuncRight
 
@@ -115,6 +125,7 @@ class TestLogRank(unittest.TestCase):
         self.assertGreater(res.p_value, 0.01)
         self.assertAlmostEqual(float(res.observed.sum()), float(res.expected.sum()), places=8)
 
+    @unittest.skipUnless(HAS_STATSMODELS, "statsmodels is an optional test dependency")
     def test_three_groups_matches_statsmodels(self):
         from statsmodels.duration.survfunc import survdiff
 
@@ -193,6 +204,7 @@ class TestCox(unittest.TestCase):
         cls.time, cls.event, cls.treat, cls.age = _surv_data(n=800, seed=9)
         cls.X = np.column_stack([cls.treat, cls.age])
 
+    @unittest.skipUnless(HAS_STATSMODELS, "statsmodels is an optional test dependency")
     def test_matches_statsmodels_breslow(self):
         from statsmodels.duration.hazard_regression import PHReg
 
@@ -205,6 +217,7 @@ class TestCox(unittest.TestCase):
         self.assertEqual(ours.n, 800)
         self.assertEqual(ours.n_events, int(self.event.sum()))
 
+    @unittest.skipUnless(HAS_STATSMODELS, "statsmodels is an optional test dependency")
     def test_handles_tied_times(self):
         from statsmodels.duration.hazard_regression import PHReg
 
