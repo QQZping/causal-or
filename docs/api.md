@@ -1,6 +1,6 @@
 # API reference (overview)
 
-Public surface of `causal_or` 1.5.1. Every symbol is importable from its module; the most
+Public surface of `causal_or` 1.5.2. Every symbol is importable from its module; the most
 common ones are re-exported from `causal_or.causal`, `causal_or.ops`,
 `causal_or.prescriptive`, `causal_or.datasets`, `causal_or.eval` and `causal_or.report`.
 

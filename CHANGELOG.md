@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-24
+
+### Fixed
+- The tag-triggered release workflow failed for three reasons: it installed `.[viz]`
+  (missing `statsmodels` for the test step), injected multi-line release notes through
+  shell interpolation (`--notes "${{ steps... }}"`), which broke on backticks and
+  parentheses in the Markdown, and was not idempotent when a release already existed.
+  It now installs `.[viz,dev]`, passes notes via `--notes-file`, and either creates the
+  release or updates assets/notes if it exists. Verified end to end by this tag.
+- README badge/status and API version strings bumped to 1.5.2; benchmark artefacts and
+  the dashboard regenerated.
+
 ## [1.5.1] - 2026-12-24
 
 ### Fixed
@@ -351,7 +363,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.5.2...HEAD
+[1.5.2]: https://github.com/QQZping/causal-or/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/QQZping/causal-or/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/QQZping/causal-or/releases/tag/v1.5.0
 [1.4.0]: https://github.com/QQZping/causal-or/releases/tag/v1.4.0
