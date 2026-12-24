@@ -6,6 +6,26 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
+### Added
+- `causal_or.ops.lp`: two-phase simplex solver (`solve_lp`) with Bland's rule option,
+  dual prices extracted from the final tableau, support for `<=`, `>=`, `=` constraints.
+- `causal_or.ops.milp`: depth-first branch-and-bound (`branch_and_bound`), 0/1 knapsack
+  (plus exact DP reference), capacitated facility location.
+- `causal_or.ops.network`: Edmonds-Karp max flow with min cut, successive-shortest-path
+  min-cost flow, transportation problem, Hungarian assignment.
+- `causal_or.ops.scheduling`: SPT / WSPT / EDD / Moore-Hodgson, Johnson's rule, NEH,
+  LPT parallel machines, job-shop decoder, simulated annealing and Giffler-Thompson
+  dispatching on the FT06 benchmark.
+- `causal_or.ops.inventory`: EOQ/EPQ, backorder EOQ, newsvendor (normal and empirical),
+  safety stock, reorder point, finite-horizon (s, S) policy by backward induction.
+- `causal_or.ops.queueing`: M/M/1, M/M/c (Erlang C), M/M/1/K, M/G/1 (Pollaczek-Khinchine),
+  machine repairman (M/M/c//N) and cost-optimal staffing.
+- 68 additional unit tests validated against scipy / brute force references.
+
+Note: the subpackage is named `ops` because `or` is a Python keyword.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added
@@ -23,5 +43,6 @@ All notable changes to this project are documented here. The format follows
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/QQZping/causal-or/releases/tag/v0.2.0
 [0.1.0]: https://github.com/QQZping/causal-or/releases/tag/v0.1.0
