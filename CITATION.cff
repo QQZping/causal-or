@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use causal-or in academic work, please cite it as below."
+title: "causal-or: Industrial Operations Research x Causal Inference"
+type: software
+authors:
+  - family-names: QQZping
+    given-names: ""
+repository-code: "https://github.com/QQZping/causal-or"
+license: MIT
+version: 0.1.0
+keywords:
+  - causal inference
+  - operations research
+  - prescriptive analytics
+  - scheduling
+  - industrial engineering
