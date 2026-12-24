@@ -462,6 +462,34 @@ def treated_failures(
 
 
 
+
+def intermittent_demand(n: int = 180, zero_prob: float = 0.7, mean_size: float = 6.0, seed: int = 0) -> Dataset:
+    """Intermittent spare-parts demand: mostly zero periods with lumpy positive orders."""
+    rng = np.random.default_rng(seed)
+    if not (0.0 < zero_prob < 1.0):
+        raise ValueError("zero_prob must lie in (0, 1)")
+    if n < 10:
+        raise ValueError("n must be >= 10")
+    occurs = rng.uniform(size=n) >= zero_prob
+    sizes = rng.gamma(shape=2.0, scale=mean_size / 2.0, size=n)
+    demand = np.where(occurs, np.round(sizes), 0.0)
+    frame = pd.DataFrame({"period": np.arange(n), "demand": demand, "occurred": occurs.astype(float)})
+    truth = {
+        "mean_demand": float(demand.mean()),
+        "nonzero_rate": float(occurs.mean()),
+        "mean_positive_size": float(demand[occurs].mean()) if occurs.any() else 0.0,
+    }
+    return Dataset(
+        name="intermittent_demand",
+        frame=frame,
+        treatment="occurred",
+        outcome="demand",
+        covariates=["period"],
+        truth=truth,
+        description="Intermittent demand series for Croston-type forecasting.",
+    )
+
+
 GENERATORS = {
     "factory_energy": factory_energy,
     "maintenance_uplift": maintenance_uplift,
@@ -473,6 +501,7 @@ GENERATORS = {
     "machine_failures": machine_failures,
     "staggered_rollout": staggered_rollout,
     "treated_failures": treated_failures,
+    "intermittent_demand": intermittent_demand,
 }
 
 

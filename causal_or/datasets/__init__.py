@@ -5,6 +5,7 @@ from .generators import (
     Dataset,
     demand_series,
     factory_energy,
+    intermittent_demand,
     line_yield_did,
     load,
     machine_failures,
@@ -32,4 +33,5 @@ __all__ = [
     "machine_failures",
     "staggered_rollout",
     "treated_failures",
+    "intermittent_demand",
 ]
