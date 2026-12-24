@@ -6,6 +6,30 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-24
+
+### Added
+- `docs/math/causal-extended.md`, `docs/math/planning-logistics.md`,
+  `docs/math/quality-doe.md`: derivations, invariants and references for the 1.1-1.3
+  modules (survival, meta-analysis, power, mediation, GPS, staggered DiD, forecasting,
+  lot sizing, MRP, packing, PERT/crashing, routing, location, MDP, SPC, sampling, DOE,
+  reliability growth).
+- `docs/tutorials/07-extended-causal.md`, `08-planning-and-logistics.md`,
+  `09-quality-and-doe.md`: guided walkthroughs with runnable snippets.
+- `docs/api.md` rewritten for the full 1.5 surface (estimators, ops modules, CLI).
+- README rewritten: complete feature overview, extended benchmark highlights, updated
+  repository map, documentation index, expanded limitations; ROADMAP and architecture
+  module map refreshed.
+- Benchmark artefacts regenerated with version 1.5.0 (`extended.json` included in
+  `benchmarks/results/`, section 4 in `benchmarks/REPORT.md`, new dashboard).
+
+### Notes
+- Experiment branches (not merged, not part of the package API):
+  `experiment/bayesopt-setpoints` (GP + expected improvement reaches 9.15 vs 7.28 for
+  random search on a 4-D noisy quadratic; multimodal narrow peaks remain a failure mode)
+  and `experiment/column-generation` (Gilmore-Gomory cutting stock: LP bound 50.68,
+  FFD 52 bars, naive rounding 55).
+
 ## [1.4.0] - 2026-12-24
 
 ### Added
@@ -316,7 +340,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/QQZping/causal-or/releases/tag/v1.5.0
 [1.4.0]: https://github.com/QQZping/causal-or/releases/tag/v1.4.0
 [1.3.0]: https://github.com/QQZping/causal-or/releases/tag/v1.3.0
 [1.2.0]: https://github.com/QQZping/causal-or/releases/tag/v1.2.0
