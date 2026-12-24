@@ -6,6 +6,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-24
+
+### Added
+- `causal_or.ops.reliability`: right-censored Weibull MLE (analytic gradient),
+  reliability/hazard/quantiles, MTTF, residual life, renewal function, age- and
+  block-replacement economic intervals.
+- `causal_or.ops.stochastic`: empirical VaR, CVaR (top-k and Rockafellar-Uryasev
+  formulations), risk-averse newsvendor solved as an LP, risk frontiers, minimax-regret
+  and worst-case CVaR decision rules.
+- `causal_or.ops.sim`: event-driven M/M/c simulator with time-average occupancy,
+  permutation flow-shop simulation with preemptive-resume breakdowns, periodic-review
+  (s, S) inventory simulator.
+- 32 new tests including analytic cross-checks (Poisson renewal counts, exponential
+  age-replacement boundary, M/M/1 simulation vs closed form, simulated inventory cost
+  vs backward-induction DP).
+
 ## [0.4.0] - 2026-12-24
 
 ### Added
@@ -79,7 +95,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/QQZping/causal-or/releases/tag/v0.5.0
 [0.4.0]: https://github.com/QQZping/causal-or/releases/tag/v0.4.0
 [0.3.0]: https://github.com/QQZping/causal-or/releases/tag/v0.3.0
 [0.2.1]: https://github.com/QQZping/causal-or/compare/v0.2.0...v0.2.1
