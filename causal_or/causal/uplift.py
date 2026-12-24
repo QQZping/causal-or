@@ -67,8 +67,8 @@ def random_auuc(T, y) -> float:
     # linear curve from 0 to the full-sample Qini value.
     mean1 = float(y[T == 1].mean())
     mean0 = float(y[T == 0].mean())
-    full = n1 * (mean1 - mean0)
-    return 0.5 * full
+    full = float(n1) * (mean1 - mean0)
+    return float(0.5 * full)
 
 
 def qini_coefficient(score, T, y) -> float:

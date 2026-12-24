@@ -6,6 +6,24 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-24
+
+### Added
+- `causal_or.eval.metrics`: ATE error, PEHE, policy value / regret, CI coverage,
+  interval width and replication summaries.
+- `causal_or.eval.benchmark`: causal estimator comparison across confounded datasets
+  (bias, RMSE, CI coverage, runtime), OR solver validation against independent
+  references (scipy, exact DP, brute force, analytics, simulation), prescriptive value
+  study (targeting vs blanket, OLS vs IV pricing, knapsack DP vs greedy), JSON +
+  Markdown report rendering.
+- Command line interface `causal-or`: `info`, `estimate` (all estimators, optional
+  refutation battery, JSON output), `optimize` (EOQ, newsvendor, knapsack, pricing,
+  maintenance), `schedule` (SA / Giffler-Thompson on FT06 and random instances),
+  `benchmark` and `demo`.
+- `scripts/run_benchmarks.py`, `benchmarks/REPORT.md` and JSON results under
+  `benchmarks/results/`.
+- 38 new tests covering metrics, benchmark contents and CLI end-to-end runs.
+
 ## [0.7.0] - 2026-12-24
 
 ### Added
@@ -127,7 +145,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/QQZping/causal-or/releases/tag/v0.8.0
 [0.7.0]: https://github.com/QQZping/causal-or/releases/tag/v0.7.0
 [0.6.0]: https://github.com/QQZping/causal-or/releases/tag/v0.6.0
 [0.5.0]: https://github.com/QQZping/causal-or/releases/tag/v0.5.0

@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "model": "simplex-lp",
+      "metric": "max_objective_gap_vs_scipy",
+      "value": 8.881784197001252e-16,
+      "reference": 0.0,
+      "gap": 8.881784197001252e-16,
+      "runtime_ms": 0.30164332245476544,
+      "instances": 25
+    },
+    {
+      "model": "branch-and-bound-knapsack",
+      "metric": "max_opt_gap_vs_dp",
+      "value": 0.0,
+      "reference": 0.0,
+      "gap": 0.0,
+      "runtime_ms": null,
+      "instances": 10,
+      "extra": {
+        "mean_nodes": 46.2
+      }
+    },
+    {
+      "model": "job-shop-sa(FT06)",
+      "metric": "mean_makespan",
+      "value": 55.0,
+      "reference": 55.0,
+      "gap": 0.0,
+      "runtime_ms": 138.07798200286925,
+      "instances": 3,
+      "extra": {
+        "runs": [
+          55.0,
+          55.0,
+          55.0
+        ]
+      }
+    },
+    {
+      "model": "flow-shop-NEH(10x5)",
+      "metric": "mean_gap_to_lower_bound",
+      "value": 0.054938437181708856,
+      "reference": 0.0,
+      "gap": 0.054938437181708856,
+      "runtime_ms": 1.206185994669795,
+      "instances": 5
+    },
+    {
+      "model": "johnson-2machine",
+      "metric": "optimality_violations",
+      "value": 0.0,
+      "reference": 0.0,
+      "gap": 0.0,
+      "runtime_ms": null,
+      "instances": 6
+    },
+    {
+      "model": "mmc-simulation(2,1.5,3)",
+      "metric": "rel_error_Wq",
+      "value": 0.012029257211339165,
+      "reference": 0.0,
+      "gap": 0.012029257211339165,
+      "runtime_ms": null,
+      "instances": 1,
+      "extra": {
+        "sim_Wq": 0.0731862965666957,
+        "theory_Wq": 0.07231638418079095
+      }
+    },
+    {
+      "model": "inventory-(s,S)-DP",
+      "metric": "cost_improvement_over_best_stationary",
+      "value": 6.665709937499997,
+      "reference": 0.0,
+      "gap": 0.0,
+      "runtime_ms": null,
+      "instances": 1,
+      "extra": {
+        "s": 0,
+        "S": 8,
+        "dp_cost": 67.06744187500003,
+        "best_stationary_cost": 73.73315181250003
+      }
+    },
+    {
+      "model": "inventory-simulation",
+      "metric": "rel_error_mean_cost_vs_stationary_DP",
+      "value": 0.019071585412833093,
+      "reference": 0.0,
+      "gap": 0.019071585412833093,
+      "runtime_ms": null,
+      "instances": 1,
+      "extra": {
+        "sim_cost": 11.012416666666667,
+        "stationary_dp_cost": 10.806322955423646
+      }
+    },
+    {
+      "model": "weibull-mle(censored)",
+      "metric": "abs_error_beta",
+      "value": 0.04682724090456292,
+      "reference": 0.0,
+      "gap": 0.04682724090456292,
+      "runtime_ms": null,
+      "instances": 1,
+      "extra": {
+        "beta_hat": 2.246827240904563,
+        "beta_true": 2.2,
+        "eta_hat": 412.1253249722704,
+        "eta_true": 400.0,
+        "censoring_rate": 0.5675
+      }
+    },
+    {
+      "model": "machine-repairman",
+      "metric": "sanity_availability",
+      "value": 0.9504941724069654,
+      "reference": 1.0,
+      "gap": 0.0,
+      "runtime_ms": null,
+      "instances": 1
+    }
+  ]
+}
