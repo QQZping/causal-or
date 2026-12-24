@@ -12,3 +12,4 @@ venv/
 *.log
 benchmarks/cache/
 site-dist/
+.workbuddy/
