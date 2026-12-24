@@ -88,6 +88,18 @@ class TestSimplex(unittest.TestCase):
         tight = solve_lp([1, 1], [[1, 1]], [1], max_iter=0)
         self.assertEqual(tight.status, "iteration_limit")
 
+    def test_beale_cycling_example_terminates(self):
+        # Classical cycling example for Dantzig's rule; the fallback to Bland must resolve it.
+        c = [0.75, -150.0, 0.02, -6.0]
+        A = [[0.25, -60.0, -0.04, 9.0], [0.5, -90.0, -0.02, 3.0], [0.0, 0.0, 1.0, 0.0]]
+        b = [0.0, 0.0, 1.0]
+        r = solve_lp(c, A, b)
+        self.assertEqual(r.status, "optimal")
+        self.assertAlmostEqual(r.objective, 0.05, places=8)
+        self.assertLess(r.iterations, 100)
+        rb = solve_lp(c, A, b, bland=True)
+        self.assertAlmostEqual(rb.objective, r.objective, places=10)
+
     def test_validation(self):
         with self.assertRaises(ValueError):
             solve_lp([])
