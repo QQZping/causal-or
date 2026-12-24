@@ -241,6 +241,136 @@ def cmd_benchmark(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_survival(args: argparse.Namespace) -> int:
+    from .causal import cox_ph, kaplan_meier, logrank_test, rmst_difference
+    from .datasets import load
+
+    ds = load(args.dataset, n_units=args.n, seed=args.seed)
+    f = ds.frame
+    time = f["time"].to_numpy()
+    event = f["event"].to_numpy()
+    program = f["program"].to_numpy()
+    print(f"dataset: {ds.name} (n={len(ds)}, censoring {100 * ds.truth['censoring_rate']:.1f}%)")
+    km = kaplan_meier(time, event)
+    print(km.summary())
+    if args.method == "cox":
+        res = cox_ph(f[["program", "age"]].to_numpy(), time, event, names=["program", "age"])
+        print(res.summary())
+        print(f"truth hazard ratio = {ds.truth['hazard_ratio']}; truth beta_age = {ds.truth['beta_age']}")
+    elif args.method == "rmst":
+        out = rmst_difference(time, event, program, tau=args.tau)
+        print(f"RMST difference (tau={out['tau']:g}) = {out['difference']:.3f} "
+              f"(SE {out['se']:.3f}, CI [{out['ci_low']:.3f}, {out['ci_high']:.3f}], p={out['p_value']:.4g})")
+    else:
+        print(logrank_test(time, event, program).summary())
+    return 0
+
+
+def cmd_forecast(args: argparse.Namespace) -> int:
+    from .datasets import load
+    from .ops import croston, holt, holt_winters, rolling_origin_eval, seasonal_naive, ses
+
+    ds = load(args.dataset, n=args.series_length, seed=args.seed)
+    y = ds.frame["demand"].to_numpy()
+    method = args.method or ("holt_winters" if args.dataset == "demand_series" else "croston")
+    params = {}
+    if method in ("holt_winters", "seasonal_naive"):
+        params["season_length"] = args.season_length
+    ev = rolling_origin_eval(y, method, initial_window=args.window, horizon=args.horizon, step=args.step,
+                             params=params, season_length_for_mase=args.season_length)
+    print(f"dataset: {ds.name} (n={y.size}); method: {method}")
+    print(f"rolling-origin backtest ({ev['n_folds']} folds, horizon {ev['horizon']}): "
+          f"MAE {ev['mae']:.3f}, RMSE {ev['rmse']:.3f}, bias {ev['bias']:+.3f}, MAPE {ev['mape']:.1f}%, MASE {ev['mase']:.3f}")
+    table = {"ses": ses, "holt": holt, "holt_winters": holt_winters, "seasonal_naive": seasonal_naive, "croston": croston}
+    fin = table[method](y, horizon=args.horizon, **params)
+    print(f"next {args.horizon} forecast(s): {[round(float(v), 2) for v in fin.forecast]}")
+    return 0
+
+
+def cmd_project(args: argparse.Namespace) -> int:
+    from .ops import cpm, crash_project, pert_estimate
+
+    acts = {"A": (3, []), "B": (4, []), "C": (2, ["A", "B"]), "D": (3, ["C"])}
+    res = cpm(acts)
+    print(res.summary())
+    pert_acts = {
+        "A": {"optimistic": 2, "most_likely": 3, "pessimistic": 7, "predecessors": []},
+        "B": {"optimistic": 2, "most_likely": 4, "pessimistic": 9, "predecessors": []},
+        "C": {"optimistic": 1, "most_likely": 2, "pessimistic": 5, "predecessors": ["A", "B"]},
+        "D": {"optimistic": 2, "most_likely": 3, "pessimistic": 7, "predecessors": ["C"]},
+    }
+    pert = pert_estimate(pert_acts, deadline=args.deadline)
+    print(f"PERT expected duration {pert['expected_duration']:.2f} (sd {pert['std_dev']:.2f}), "
+          f"P(on time by {args.deadline:g}) = {pert['probability_on_time']:.3f}")
+    if args.target is not None:
+        crash = crash_project(acts, {"A": (2, 5.0), "B": (2, 2.0), "C": (1, 6.0), "D": (1, 9.0)}, args.target)
+        print(crash.summary())
+    return 0
+
+
+def cmd_mrp(args: argparse.Namespace) -> int:
+    from .ops import MRP
+
+    bom = {"A": [("B", 2), ("C", 1)], "B": [("C", 3)]}
+    mrp = MRP(bom, {"A": 1, "B": 2, "C": 1})
+    res = mrp.plan({"A": [0, 10, 0, 20, 0]})
+    print(res.summary())
+    print("low-level codes:", res.low_level)
+    for item in ("A", "B", "C"):
+        rec = res.item(item)
+        print(f"  {item} gross={rec['gross'].astype(int).tolist()} receipts={rec['receipts'].astype(int).tolist()} "
+              f"releases={rec['releases'].astype(int).tolist()}")
+    return 0
+
+
+def cmd_spc(args: argparse.Namespace) -> int:
+    import numpy as np
+
+    from .ops import process_capability, xbar_r_chart
+
+    rng = np.random.default_rng(args.seed)
+    X = rng.normal(10.0, 1.0, size=(args.subgroups, args.n))
+    if args.shift:
+        X[args.subgroups - args.shift_from:] += args.shift
+    charts = xbar_r_chart(X)
+    print(charts["xbar"].summary())
+    print(charts["r"].summary())
+    cap = process_capability(X, lsl=args.lsl, usl=args.usl)
+    print(cap.summary())
+    return 0
+
+
+def cmd_doe(args: argparse.Namespace) -> int:
+    import numpy as np
+
+    from .ops import analyze_factorial, full_factorial
+
+    design = full_factorial(3)
+    rng = np.random.default_rng(args.seed)
+    M = design.matrix
+    y = 10.0 + 3.0 * M[:, 0] - 2.0 * M[:, 1] + 1.5 * M[:, 0] * M[:, 1] + rng.normal(scale=0.15, size=M.shape[0])
+    res = analyze_factorial(design, y)
+    print(res.summary())
+    print("active terms at alpha=0.05:", res.active_terms())
+    return 0
+
+
+def cmd_meta(args: argparse.Namespace) -> int:
+    import numpy as np
+
+    from .causal import egger_test, pool_effects
+
+    rng = np.random.default_rng(args.seed)
+    ses = rng.uniform(0.05, 0.15, size=10)
+    effects = 0.4 + rng.normal(scale=ses) + rng.normal(scale=0.05, size=10)
+    fixed = pool_effects(effects, ses=ses, method="fixed")
+    random = pool_effects(effects, ses=ses, method="random")
+    print(fixed.summary())
+    print(random.summary())
+    print(egger_test(effects, ses=ses).summary())
+    return 0
+
+
 def cmd_dashboard(args: argparse.Namespace) -> int:
     from .report import load_results, write_dashboard
 
@@ -341,6 +471,52 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--results", default="benchmarks/results")
     s.add_argument("--out", default="docs/dashboard.html")
     s.set_defaults(func=cmd_dashboard)
+
+    s = sub.add_parser("survival", help="survival analysis on the maintenance trial dataset")
+    s.add_argument("--dataset", default="treated_failures", choices=["treated_failures"])
+    s.add_argument("--method", default="cox", choices=["cox", "rmst", "logrank"])
+    s.add_argument("--n", type=int, default=800)
+    s.add_argument("--tau", type=float, default=300.0)
+    s.add_argument("--seed", type=int, default=0)
+    s.set_defaults(func=cmd_survival)
+
+    s = sub.add_parser("forecast", help="rolling-origin forecast backtest")
+    s.add_argument("--dataset", default="demand_series", choices=["demand_series", "intermittent_demand"])
+    s.add_argument("--method", default=None,
+                   choices=["ses", "holt", "holt_winters", "seasonal_naive", "croston"])
+    s.add_argument("--window", type=int, default=120)
+    s.add_argument("--horizon", type=int, default=7)
+    s.add_argument("--step", type=int, default=7)
+    s.add_argument("--season-length", type=int, default=7)
+    s.add_argument("--series-length", type=int, default=220)
+    s.add_argument("--seed", type=int, default=0)
+    s.set_defaults(func=cmd_forecast)
+
+    s = sub.add_parser("project", help="CPM / PERT / crashing on a sample network")
+    s.add_argument("--deadline", type=float, default=10.0)
+    s.add_argument("--target", type=float, default=None)
+    s.set_defaults(func=cmd_project)
+
+    s = sub.add_parser("mrp", help="MRP explosion on a two-level BOM example")
+    s.set_defaults(func=cmd_mrp)
+
+    s = sub.add_parser("spc", help="X-bar/R chart and capability on simulated subgroups")
+    s.add_argument("--subgroups", type=int, default=30)
+    s.add_argument("--n", type=int, default=5)
+    s.add_argument("--shift", type=float, default=0.0)
+    s.add_argument("--shift-from", type=int, default=10, help="number of subgroups at the end to shift")
+    s.add_argument("--lsl", type=float, default=7.0)
+    s.add_argument("--usl", type=float, default=13.0)
+    s.add_argument("--seed", type=int, default=0)
+    s.set_defaults(func=cmd_spc)
+
+    s = sub.add_parser("doe", help="2^3 factorial design analysis demo")
+    s.add_argument("--seed", type=int, default=0)
+    s.set_defaults(func=cmd_doe)
+
+    s = sub.add_parser("meta", help="random-effects meta-analysis and Egger test demo")
+    s.add_argument("--seed", type=int, default=0)
+    s.set_defaults(func=cmd_meta)
 
     s = sub.add_parser("demo", help="two-minute guided tour")
     s.add_argument("--seed", type=int, default=0)

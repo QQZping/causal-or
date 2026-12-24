@@ -123,6 +123,72 @@ class TestCLISchedule(unittest.TestCase):
         self.assertIn("makespan", out)
 
 
+class TestCLIExtended(unittest.TestCase):
+    def test_survival_methods(self):
+        code, out = run_cli(["survival", "--method", "cox", "--n", "500"])
+        self.assertEqual(code, 0)
+        self.assertIn("Cox PH", out)
+        self.assertIn("truth hazard ratio", out)
+        code, out = run_cli(["survival", "--method", "rmst", "--n", "600"])
+        self.assertEqual(code, 0)
+        self.assertIn("RMST difference", out)
+        code, out = run_cli(["survival", "--method", "logrank", "--n", "500"])
+        self.assertEqual(code, 0)
+        self.assertIn("Log-rank", out)
+
+    def test_forecast(self):
+        code, out = run_cli(["forecast", "--dataset", "demand_series", "--window", "100", "--horizon", "7"])
+        self.assertEqual(code, 0)
+        self.assertIn("method: holt_winters", out)
+        self.assertIn("rolling-origin backtest", out)
+        code, out = run_cli(["forecast", "--dataset", "demand_series", "--method", "ses", "--window", "100",
+                             "--horizon", "3", "--step", "5"])
+        self.assertEqual(code, 0)
+        self.assertIn("method: ses", out)
+        code, out = run_cli(["forecast", "--dataset", "intermittent_demand", "--window", "80", "--horizon", "6",
+                             "--step", "6"])
+        self.assertEqual(code, 0)
+        self.assertIn("method: croston", out)
+
+    def test_project(self):
+        code, out = run_cli(["project", "--target", "8", "--deadline", "10"])
+        self.assertEqual(code, 0)
+        self.assertIn("CPM: project duration 9.00", out)
+        self.assertIn("PERT expected duration", out)
+        self.assertIn("Crashing (optimal)", out)
+        self.assertIn("cost 2.00", out)
+        code, out = run_cli(["project"])
+        self.assertEqual(code, 0)
+        self.assertNotIn("Crashing", out)
+
+    def test_mrp(self):
+        code, out = run_cli(["mrp"])
+        self.assertEqual(code, 0)
+        self.assertIn("MRP plan", out)
+        self.assertIn("low-level codes", out)
+        self.assertIn("past_due", out)
+
+    def test_spc(self):
+        code, out = run_cli(["spc", "--shift", "2.0"])
+        self.assertEqual(code, 0)
+        self.assertIn("xbar: center=", out)
+        self.assertIn("r-chart", out)
+        self.assertIn("Process capability", out)
+        self.assertIn("violation", out)
+
+    def test_doe_and_meta(self):
+        code, out = run_cli(["doe"])
+        self.assertEqual(code, 0)
+        self.assertIn("two-level factorial OLS", out)
+        self.assertIn("active terms", out)
+        self.assertIn("x1*x2", out)
+        code, out = run_cli(["meta", "--seed", "1"])
+        self.assertEqual(code, 0)
+        self.assertIn("Meta-analysis (fixed", out)
+        self.assertIn("Meta-analysis (random", out)
+        self.assertIn("Egger", out)
+
+
 class TestCLIBenchmarkAndDemo(unittest.TestCase):
     def test_benchmark_or_suite_with_output(self):
         with tempfile.TemporaryDirectory() as tmp:
