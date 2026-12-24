@@ -6,6 +6,25 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-24
+
+### Added
+- `causal_or.report`: self-contained HTML dashboard (KPI cards, leaderboard bars, solver
+  verification cards, inline SVG targeting chart, pricing/allocation tables) and
+  `load_results`; `scripts/build_dashboard.py`; `dashboard` CLI subcommand.
+- Documentation: `docs/architecture.md`, `docs/api.md`, math notes under `docs/math/`
+  (causal inference, optimization, scheduling, inventory/queueing, reliability/stochastic,
+  prescriptive), ADRs 0001-0006, tutorials 01-06, release notes per version.
+- Examples: 8 runnable scripts under `examples/`, executed by `tests/test_examples.py`.
+- README rewritten (architecture, benchmark highlights, limitations), `CONTRIBUTING.md`,
+  `ROADMAP.md`, `docs/dashboard.html`.
+- CI: GitHub Actions test matrix (Python 3.10-3.13), benchmark/dashboard smoke job and a
+  tag-triggered release workflow.
+
+### Changed
+- `docs/api.md` documents the full public surface; the ops subpackage naming rationale is
+  recorded in ADR 0002.
+
 ## [0.8.0] - 2026-12-24
 
 ### Added
@@ -145,7 +164,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/QQZping/causal-or/releases/tag/v0.9.0
 [0.8.0]: https://github.com/QQZping/causal-or/releases/tag/v0.8.0
 [0.7.0]: https://github.com/QQZping/causal-or/releases/tag/v0.7.0
 [0.6.0]: https://github.com/QQZping/causal-or/releases/tag/v0.6.0
