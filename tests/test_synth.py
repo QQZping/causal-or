@@ -44,6 +44,19 @@ class TestSyntheticControl(unittest.TestCase):
         self.assertLessEqual(res.placebo_p, 0.2)
         self.assertAlmostEqual(res.att, 3.0, delta=0.8)
 
+    def test_placebo_donor_pool_excludes_treated_unit(self):
+        # regression test: pseudo-treated donors must be fitted from the actual donor
+        # columns only. Including the treated unit made every placebo ratio collapse
+        # onto the treated ratio and destroyed the permutation p-value.
+        Y = _sc_panel(effect=3.0, seed=74)
+        res = SyntheticControl(n_pre=15, placebo=True).fit(Y).estimate()
+        self.assertLessEqual(res.placebo_p, 0.05)
+        self.assertGreater(res.rmspe_ratio, 2.0 * max(res.placebo_ratios))
+        Y0 = _sc_panel(effect=0.0, seed=74)
+        res0 = SyntheticControl(n_pre=15, placebo=True).fit(Y0).estimate()
+        self.assertGreaterEqual(res0.placebo_p, 0.5)
+        self.assertLess(abs(res0.att), 0.5)
+
     def test_validation(self):
         Y = _sc_panel(seed=73)
         with self.assertRaises(ValueError):
