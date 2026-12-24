@@ -6,6 +6,23 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-24
+
+### Added
+- `causal_or.ops.spc`: Shewhart constants table, X-bar and R charts, p / c / u charts,
+  EWMA with time-varying limits, tabular CUSUM, Nelson rules (1-6) and process
+  capability / performance indices Cp, Cpk, Pp, Ppk (1-D moving range or subgroup sigma).
+- `causal_or.ops.sampling`: OC curve, acceptance probability, producer and consumer
+  risk, AOQ, AOQL, average total inspection and minimal single sampling plan search.
+- `causal_or.ops.doe`: two-level full factorial, fractional factorial from generator
+  words with defining relation, resolution and alias structure, central composite
+  designs (rotatable / face-centred / custom alpha), factorial effect analysis and
+  quadratic response-surface fitting.
+- `causal_or.ops.reliability_growth`: Crow-AMSAA power-law NHPP MLE (time- and
+  failure-terminated) with chi-square interval for beta, trend intensity / MTBF and
+  failure projections, Laplace trend test and Duane regression.
+- 37 new tests.
+
 ## [1.2.0] - 2026-12-24
 
 ### Added
@@ -282,7 +299,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/QQZping/causal-or/releases/tag/v1.3.0
 [1.2.0]: https://github.com/QQZping/causal-or/releases/tag/v1.2.0
 [1.1.0]: https://github.com/QQZping/causal-or/releases/tag/v1.1.0
 [1.0.0]: https://github.com/QQZping/causal-or/releases/tag/v1.0.0
