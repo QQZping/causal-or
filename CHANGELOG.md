@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-24
+
+### Fixed
+- CI failed on Python 3.10-3.13 because four survival tests imported `statsmodels` as an
+  independent reference while the package only installed `.[viz]` (statsmodels was
+  present on the development machine but not declared). `statsmodels>=0.14` is now part
+  of the `dev` extra, CI installs `.[viz,dev]`, and the reference tests are guarded with
+  `skipUnless` so a minimal install still runs the full suite (4 skips instead of errors).
+- README badge and CHANGELOG link for the footer refreshed; benchmark artefacts and the
+  dashboard regenerated with version 1.5.1.
+
 ## [1.5.0] - 2026-12-24
 
 ### Added
@@ -340,7 +351,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/QQZping/causal-or/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/QQZping/causal-or/releases/tag/v1.5.0
 [1.4.0]: https://github.com/QQZping/causal-or/releases/tag/v1.4.0
 [1.3.0]: https://github.com/QQZping/causal-or/releases/tag/v1.3.0
