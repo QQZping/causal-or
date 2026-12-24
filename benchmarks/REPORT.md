@@ -1,39 +1,39 @@
 # causal-or benchmark report
 
-- version: `1.4.0`
-- generated: 2026-12-24T12:28:43Z
+- version: `1.5.0`
+- generated: 2026-12-24T12:33:30Z
 - seed: `0`
-- total runtime: 2.1402 s
+- total runtime: 2.0814 s
 
 ## 1. Causal estimators (bias, RMSE, CI coverage)
 
 | dataset | estimator | bias | rmse | coverage | mean_ci_width | mean_runtime_ms |
 |---|---|---|---|---|---|---|
-| factory_energy | naive | 3.2050 | 3.2095 | 0.0000 | 0.8653 | 0.0975 |
-| factory_energy | ipw_hajek | 0.0109 | 0.1666 | 1.0000 | 1.1547 | 1.2282 |
-| factory_energy | aipw | -0.0134 | 0.0845 | 0.8000 | 0.2945 | 1.4515 |
-| factory_energy | aipw_crossfit | -0.0122 | 0.0726 | 1.0000 | 0.2976 | 3.5429 |
-| factory_energy | regression_adjustment | -0.0856 | 0.1117 | 0.8000 | 0.2944 | 0.3478 |
-| factory_energy | t_learner | 0.0011 | 0.0704 | 0.8000 | 0.1238 | 0.4024 |
-| factory_energy | x_learner | -0.0029 | 0.0706 | 0.8000 | 0.1236 | 1.3631 |
-| factory_energy | dml_plr | -0.0887 | 0.1078 | 0.8000 | 0.2847 | 1.3043 |
-| maintenance_uplift | naive | 1.6867 | 1.6895 | 0.0000 | 0.9390 | 0.0891 |
-| maintenance_uplift | ipw_hajek | 0.1178 | 0.1450 | 1.0000 | 1.2024 | 1.2194 |
-| maintenance_uplift | aipw | 0.0368 | 0.0687 | 0.8000 | 0.2225 | 1.4968 |
-| maintenance_uplift | aipw_crossfit | 0.0249 | 0.0600 | 1.0000 | 0.2323 | 3.6030 |
-| maintenance_uplift | regression_adjustment | 0.2602 | 0.2632 | 0.0000 | 0.2172 | 0.3307 |
-| maintenance_uplift | t_learner | 0.0381 | 0.0651 | 0.6000 | 0.1036 | 0.3856 |
-| maintenance_uplift | x_learner | 0.0366 | 0.0643 | 0.6000 | 0.1037 | 1.3874 |
-| maintenance_uplift | dml_plr | 0.2587 | 0.2622 | 0.0000 | 0.2064 | 1.2992 |
+| factory_energy | naive | 3.2050 | 3.2095 | 0.0000 | 0.8653 | 0.0918 |
+| factory_energy | ipw_hajek | 0.0109 | 0.1666 | 1.0000 | 1.1547 | 1.1985 |
+| factory_energy | aipw | -0.0134 | 0.0845 | 0.8000 | 0.2945 | 1.4505 |
+| factory_energy | aipw_crossfit | -0.0122 | 0.0726 | 1.0000 | 0.2976 | 3.4274 |
+| factory_energy | regression_adjustment | -0.0856 | 0.1117 | 0.8000 | 0.2944 | 0.3308 |
+| factory_energy | t_learner | 0.0011 | 0.0704 | 0.8000 | 0.1238 | 0.3769 |
+| factory_energy | x_learner | -0.0029 | 0.0706 | 0.8000 | 0.1236 | 1.3273 |
+| factory_energy | dml_plr | -0.0887 | 0.1078 | 0.8000 | 0.2847 | 1.2416 |
+| maintenance_uplift | naive | 1.6867 | 1.6895 | 0.0000 | 0.9390 | 0.0903 |
+| maintenance_uplift | ipw_hajek | 0.1178 | 0.1450 | 1.0000 | 1.2024 | 1.1716 |
+| maintenance_uplift | aipw | 0.0368 | 0.0687 | 0.8000 | 0.2225 | 1.4487 |
+| maintenance_uplift | aipw_crossfit | 0.0249 | 0.0600 | 1.0000 | 0.2323 | 3.5084 |
+| maintenance_uplift | regression_adjustment | 0.2602 | 0.2632 | 0.0000 | 0.2172 | 0.3097 |
+| maintenance_uplift | t_learner | 0.0381 | 0.0651 | 0.6000 | 0.1036 | 0.3727 |
+| maintenance_uplift | x_learner | 0.0366 | 0.0643 | 0.6000 | 0.1037 | 1.3698 |
+| maintenance_uplift | dml_plr | 0.2587 | 0.2622 | 0.0000 | 0.2064 | 1.2278 |
 
 ## 2. Operations research solvers
 
 | model | metric | value | reference | gap | runtime_ms | instances |
 |---|---|---|---|---|---|---|
-| simplex-lp | max_objective_gap_vs_scipy | 0.0000 | 0.0000 | 0.0000 | 0.2353 | 25 |
+| simplex-lp | max_objective_gap_vs_scipy | 0.0000 | 0.0000 | 0.0000 | 0.2239 | 25 |
 | branch-and-bound-knapsack | max_opt_gap_vs_dp | 0.0000 | 0.0000 | 0.0000 | - | 10 |
-| job-shop-sa(FT06) | mean_makespan | 55.0000 | 55.0000 | 0.0000 | 115.1239 | 3 |
-| flow-shop-NEH(10x5) | mean_gap_to_lower_bound | 0.0549 | 0.0000 | 0.0549 | 1.1151 | 5 |
+| job-shop-sa(FT06) | mean_makespan | 55.0000 | 55.0000 | 0.0000 | 110.1560 | 3 |
+| flow-shop-NEH(10x5) | mean_gap_to_lower_bound | 0.0549 | 0.0000 | 0.0549 | 1.0649 | 5 |
 | johnson-2machine | optimality_violations | 0.0000 | 0.0000 | 0.0000 | - | 6 |
 | mmc-simulation(2,1.5,3) | rel_error_Wq | 0.0120 | 0.0000 | 0.0120 | - | 1 |
 | inventory-(s,S)-DP | cost_improvement_over_best_stationary | 6.6657 | 0.0000 | 0.0000 | - | 1 |

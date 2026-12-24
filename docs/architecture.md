@@ -101,6 +101,29 @@
 | `causal_or.report` | static HTML dashboard |
 | `causal_or.cli` | `causal-or` command-line interface |
 
+Extended modules added in 1.1–1.3 follow the same rules:
+
+| Module | Responsibility |
+| --- | --- |
+| `causal_or.causal.survival` | Kaplan-Meier, Nelson-Aalen, log-rank, RMST, Cox PH |
+| `causal_or.causal.meta` | fixed/random-effects pooling, Egger test, 2x2 effect sizes, Cohen's d |
+| `causal_or.causal.power` | sample size / power / MDE, cluster design effect, CUPED |
+| `causal_or.causal.mediation` | natural direct/indirect effects with bootstrap |
+| `causal_or.causal.dose_response` | GPS augmented-IPW dose-response curve |
+| `causal_or.causal.staggered` | Callaway-Sant'Anna ATT(g,t), event study, cluster bootstrap |
+| `causal_or.ops.forecast` | SES, Holt, Holt-Winters, Croston, metrics, rolling-origin backtest |
+| `causal_or.ops.lotsizing` | Wagner-Whitin DP, Silver-Meal, least-unit-cost, brute force |
+| `causal_or.ops.mrp` | low-level codes, BOM explosion, netting, past-due exceptions |
+| `causal_or.ops.packing` | FFD/BFD/exact bin packing, cutting stock |
+| `causal_or.ops.project` | CPM, PERT, LP time-cost crashing |
+| `causal_or.ops.routing` | TSP (NN, 2-opt, Held-Karp), Clarke-Wright and sweep VRP |
+| `causal_or.ops.location` | Weiszfeld geometric median, k-median, exact p-median |
+| `causal_or.ops.mdp` | value iteration, policy iteration, policy evaluation |
+| `causal_or.ops.spc` | X-bar/R, p/c/u, EWMA, CUSUM, Nelson rules, capability |
+| `causal_or.ops.sampling` | OC/AOQ/AOQL/ATI, producer/consumer risk, plan search |
+| `causal_or.ops.doe` | factorial, fractional factorial, CCD, factorial and RSM analysis |
+| `causal_or.ops.reliability_growth` | Crow-AMSAA NHPP, Laplace test, Duane plot |
+
 ## Dependency rules
 
 - `ops` never imports from `causal`, `prescriptive`, `datasets`, `eval` or `report`.
@@ -132,6 +155,11 @@ simulation.
 
 **A new dataset** is added to `datasets/GENERATORS` and returns a `Dataset` whose
 `truth` contains every quantity a test or benchmark might need.
+
+**A new verification check** goes into `eval/benchmark.py`: `benchmark_or` for solver rows
+(rendered as cards in section 2 of the dashboard), `benchmark_extended` for studies with an
+explicit `passed` flag (rendered in section 4). Every row is a flat dict of plain Python
+scalars.
 
 ## Reproducibility pipeline
 
