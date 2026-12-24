@@ -1,6 +1,6 @@
 """causal-or: Industrial Operations Research x Causal Inference."""
 
-__version__ = "1.3.0"
+__version__ = "1.4.0"
 __author__ = "QQZping"
 
 __all__ = ["__version__"]
