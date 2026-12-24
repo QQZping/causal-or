@@ -28,7 +28,8 @@ class TestRegistry(unittest.TestCase):
             load("does_not_exist")
         self.assertEqual(set(GENERATORS), {"factory_energy", "maintenance_uplift", "pricing_iv",
                                            "line_yield_did", "threshold_rdd", "synthetic_control_panel",
-                                           "demand_series", "machine_failures"})
+                                           "demand_series", "machine_failures", "staggered_rollout",
+                                           "treated_failures"})
 
     def test_arrays_and_determinism(self):
         a = factory_energy(n=300, seed=7)

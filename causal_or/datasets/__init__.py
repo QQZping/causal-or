@@ -11,8 +11,10 @@ from .generators import (
     maintenance_uplift,
     pricing_iv,
     sc_panel_matrix,
+    staggered_rollout,
     synthetic_control_panel,
     threshold_rdd,
+    treated_failures,
 )
 
 __all__ = [
@@ -28,4 +30,6 @@ __all__ = [
     "sc_panel_matrix",
     "demand_series",
     "machine_failures",
+    "staggered_rollout",
+    "treated_failures",
 ]
