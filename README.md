@@ -4,9 +4,13 @@
 estimates causal effects from observational plant data and turns them into optimization,
 scheduling, inventory, reliability, pricing and maintenance decisions.
 
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-unittest-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-289%20passing-brightgreen.svg)](tests/)
+
+**Status:** v1.0.0 — stable public API for the 1.x line (289 tests, benchmarks regenerated
+at every release). See [CHANGELOG.md](CHANGELOG.md) and [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md).
 
 ---
 
