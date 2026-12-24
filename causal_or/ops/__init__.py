@@ -137,6 +137,47 @@ from .location import (
     p_median_exact,
 )
 from .mdp import MDP, MDPResult
+from .spc import (
+    CapabilityResult,
+    ControlChartResult,
+    CusumResult,
+    SHEWHART_CONSTANTS,
+    c_chart,
+    cusum_chart,
+    ewma_chart,
+    nelson_rules,
+    p_chart,
+    process_capability,
+    u_chart,
+    xbar_r_chart,
+)
+from .sampling import (
+    acceptance_probability,
+    aoql,
+    average_outgoing_quality,
+    average_total_inspection,
+    find_single_sampling_plan,
+    oc_curve,
+    single_sampling_risks,
+)
+from .doe import (
+    DOEResult,
+    Design,
+    alias_structure,
+    analyze_factorial,
+    central_composite_design,
+    fractional_factorial,
+    full_factorial,
+    response_surface,
+)
+from .reliability_growth import (
+    CrowAmsaaResult,
+    crow_amsaa,
+    duane,
+    laplace_test,
+    projected_failures,
+    projected_mtbf,
+)
 from .queueing import (
     QueueMetrics,
     erlang_c,
@@ -179,4 +220,12 @@ __all__ = [
     "solve_tsp", "sweep_algorithm", "two_opt",
     "KMedianResult", "LocationResult", "geometric_median", "k_median", "p_median_exact",
     "MDP", "MDPResult",
+    "CapabilityResult", "ControlChartResult", "CusumResult", "SHEWHART_CONSTANTS", "c_chart",
+    "cusum_chart", "ewma_chart", "nelson_rules", "p_chart", "process_capability", "u_chart",
+    "xbar_r_chart",
+    "acceptance_probability", "aoql", "average_outgoing_quality", "average_total_inspection",
+    "find_single_sampling_plan", "oc_curve", "single_sampling_risks",
+    "DOEResult", "Design", "alias_structure", "analyze_factorial", "central_composite_design",
+    "fractional_factorial", "full_factorial", "response_surface",
+    "CrowAmsaaResult", "crow_amsaa", "duane", "laplace_test", "projected_failures", "projected_mtbf",
 ]
