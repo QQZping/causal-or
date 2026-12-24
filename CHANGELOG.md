@@ -6,6 +6,60 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-24
+
+### Stable release
+
+`causal-or` 1.0.0 is the first stable release: the public API described in `docs/api.md` is
+frozen for the 1.x line (additive changes only until 2.0). It consolidates the incremental
+0.1 - 0.9.1 releases into one coherent toolkit for industrial causal decision-making.
+
+### Included
+
+- **Causal inference** (`causal_or.causal`): logistic propensity model, IPW (ATE/ATT,
+  Hajek or Horvitz-Thompson, influence-function SE), nearest-neighbour matching,
+  regression adjustment with interactions and delta-method SE, T/S/X-learners, cross-fitted
+  AIPW (ATE/ATT), double/debiased ML partially linear model, 2x2 DiD, TWFE and dynamic
+  event study with pre-trend Wald test, 2SLS with weak-instrument diagnostics, local linear
+  RDD with LOOCV bandwidth and density-bunching test, synthetic control with placebo
+  inference, Qini/AUUC/uplift@k, AIPW policy value, E-values, Rosenbaum bounds and minimum
+  detectable bias, permutation/confounder/subset refutations, balance and overlap
+  diagnostics, PC structure discovery with Meek rules and SHD.
+- **Operations research** (`causal_or.ops`): two-phase simplex LP with Bland fallback and
+  duals, branch-and-bound MILP with knapsack (B&B and exact DP) and facility location,
+  Edmonds-Karp max flow, SSP min-cost flow, transportation, Hungarian assignment,
+  single-machine rules (SPT, WSPT, EDD, Moore-Hodgson), LPT, Johnson, NEH, job-shop
+  simulated annealing and Giffler-Thompson on FT06, EOQ/EPQ/backorder models, newsvendor
+  (normal and empirical), safety stock, finite-horizon (s,S) backward induction, M/M/1,
+  M/M/c with Erlang C, M/M/1/K, M/G/1, machine repairman, optimal staffing, censored
+  Weibull MLE, residual life, renewal function, age and block replacement intervals,
+  VaR/CVaR, CVaR newsvendor LP, minimax regret, worst-case CVaR, discrete-event
+  simulators for queues, flow shops with breakdowns and (s,S) inventory.
+- **Prescriptive layer** (`causal_or.prescriptive`): fractional knapsack, exact 0-1
+  knapsack DP and greedy uplift allocation with policy comparison, causal demand
+  estimation by OLS/2SLS with delta-method optimal pricing and confidence intervals,
+  budgeted maintenance portfolio selection and multi-period scheduling with per-period
+  budget and headcount caps, targeting-vs-blanket comparison.
+- **Data, evaluation and reporting**: eight confounded synthetic datasets with ground
+  truth, metrics (ATE error, PEHE, policy regret, coverage), three benchmark suites with
+  JSON results and Markdown report, self-contained HTML dashboard, full CLI, 8 runnable
+  examples, tutorials, math notes, ADRs and release notes.
+
+### Quality gates at 1.0.0
+
+- 289 unit tests (unittest) validated against analytic formulas, brute-force enumeration,
+  exact dynamic programmes, scipy/HiGHS, closed-form queueing and simulation;
+- CI test matrix on Python 3.10-3.13 plus benchmark/dashboard smoke job and tag-triggered
+  release workflow;
+- every benchmark number reproducible with a fixed seed; version, timestamp, seed and
+  runtime recorded in the artefacts;
+- documented limitations (identifying assumptions, teaching-grade solver scale, synthetic
+  data) in README and ADRs.
+
+### Fixed since 0.9.0
+
+- synthetic control placebo donor pools no longer include the treated unit (0.9.1).
+
 ## [1.0.0-rc.1] - 2026-12-24
 
 ### Changed
@@ -182,7 +236,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.0.0-rc.1...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/QQZping/causal-or/releases/tag/v1.0.0
 [1.0.0-rc.1]: https://github.com/QQZping/causal-or/releases/tag/v1.0.0-rc.1
 [0.9.1]: https://github.com/QQZping/causal-or/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/QQZping/causal-or/releases/tag/v0.9.0
