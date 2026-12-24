@@ -6,6 +6,29 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
+### Added
+- `causal_or.causal.survival`: Kaplan-Meier with Greenwood variance and log-log bands,
+  Nelson-Aalen, K-group log-rank test, restricted mean survival time with Greenwood-based
+  variance and RMST difference, Cox proportional hazards (Breslow ties, Newton-Raphson,
+  concordance index), validated against statsmodels `SurvfuncRight`/`survdiff`/`PHReg`.
+- `causal_or.causal.meta`: fixed-effect and DerSimonian-Laird random-effects pooling,
+  Q / I2 / tau2, leave-one-out influence, Egger's regression test, risk ratio and odds
+  ratio from 2x2 tables with Haldane correction, Cohen's d / Hedges' g.
+- `causal_or.causal.power`: sample size and power for means and proportions (unequal
+  allocation and one-sided tests), minimum detectable effect, cluster design effect and
+  cluster trial sizing, CUPED variance reduction and adjusted ATE.
+- `causal_or.causal.mediation`: natural direct/indirect effects and proportion mediated
+  with optional exposure-mediator interaction and bootstrap confidence intervals.
+- `causal_or.causal.dose_response`: generalized propensity score augmented-IPW
+  dose-response curve with polynomial outcome model and summary slope.
+- `causal_or.causal.staggered`: Callaway-Sant'Anna group-time ATT(g,t), event-study
+  aggregation and unit-level cluster bootstrap (not-yet-treated controls).
+- Datasets: `staggered_rollout` (dynamic staggered adoption panel) and
+  `treated_failures` (randomised time-to-failure trial).
+- 53 new tests, including cross-checks against statsmodels survival routines.
+
 ## [1.0.0] - 2026-12-24
 
 ### Stable release
@@ -236,7 +259,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/QQZping/causal-or/releases/tag/v1.1.0
 [1.0.0]: https://github.com/QQZping/causal-or/releases/tag/v1.0.0
 [1.0.0-rc.1]: https://github.com/QQZping/causal-or/releases/tag/v1.0.0-rc.1
 [0.9.1]: https://github.com/QQZping/causal-or/compare/v0.9.0...v0.9.1
