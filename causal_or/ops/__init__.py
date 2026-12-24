@@ -52,6 +52,28 @@ from .inventory import (
     reorder_point,
     safety_stock,
 )
+from .reliability import (
+    WeibullFit,
+    age_replacement_interval,
+    block_replacement_interval,
+    expected_renewals,
+    maintenance_plan_summary,
+    mtbf,
+    residual_life,
+    weibull_fit,
+)
+from .stochastic import (
+    RiskAverseNewsvendorResult,
+    cvar,
+    cvar_newsvendor,
+    cvar_ru,
+    mean_cvar_frontier,
+    minimax_regret,
+    risk_averse_frontier,
+    value_at_risk,
+    worst_case_expected_value,
+)
+from .sim import simulate_flowshop, simulate_inventory_ss, simulate_queue
 from .queueing import (
     QueueMetrics,
     erlang_c,
@@ -75,4 +97,9 @@ __all__ = [
     "epq", "newsvendor_cost", "newsvendor_critical_fraction", "newsvendor_empirical",
     "newsvendor_normal", "newsvendor_optimal_empirical", "reorder_point", "safety_stock",
     "QueueMetrics", "erlang_c", "machine_repairman", "mg1", "mm1", "mm1k", "mmc", "optimal_servers",
+    "WeibullFit", "age_replacement_interval", "block_replacement_interval", "expected_renewals",
+    "maintenance_plan_summary", "mtbf", "residual_life", "weibull_fit",
+    "RiskAverseNewsvendorResult", "cvar", "cvar_newsvendor", "cvar_ru", "mean_cvar_frontier",
+    "minimax_regret", "risk_averse_frontier", "value_at_risk", "worst_case_expected_value",
+    "simulate_flowshop", "simulate_inventory_ss", "simulate_queue",
 ]
