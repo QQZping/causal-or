@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-24
+
+### Fixed
+- `solve_lp` could cycle indefinitely on degenerate LPs under Dantzig's rule (e.g. Beale's
+  classical example, which previously exhausted the pivot budget and returned
+  `iteration_limit`). The simplex now detects runs of degenerate pivots and falls back to
+  Bland's smallest-index rule, guaranteeing finite termination. Added a regression test.
+
 ## [0.2.0] - 2026-12-24
 
 ### Added
@@ -43,6 +51,7 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/QQZping/causal-or/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/QQZping/causal-or/releases/tag/v0.2.0
 [0.1.0]: https://github.com/QQZping/causal-or/releases/tag/v0.1.0

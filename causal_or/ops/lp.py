@@ -57,6 +57,7 @@ class _Tableau:
         self.m = T.shape[0]
         self.N = T.shape[1] - 1
         self.iters = 0
+        self.used_fallback = False
 
     def reduced_costs(self) -> np.ndarray:
         cB = self.c[self.basis]
@@ -75,14 +76,22 @@ class _Tableau:
         return float(cB @ self.T[:, -1])
 
     def run(self, bland: bool = False, tol: float = _TOL, max_iter: int = 500) -> str:
-        """Run the primal simplex method; returns ``optimal``, ``unbounded`` or ``iteration_limit``."""
+        """Run the primal simplex method; returns ``optimal``, ``unbounded`` or ``iteration_limit``.
+
+        When ``bland`` is False (Dantzig's most-negative reduced-cost rule) the solver
+        watches for long runs of degenerate pivots and switches to Bland's smallest-index
+        rule automatically, which guarantees termination on cycling instances such as
+        Beale's example.
+        """
         it = 0
+        use_bland = bland
+        degenerate_streak = 0
         while it < max_iter:
             r = self.reduced_costs()
             neg = np.flatnonzero(r < -tol)
             if neg.size == 0:
                 return "optimal"
-            if bland:
+            if use_bland:
                 entering = int(neg[0])
             else:
                 entering = int(neg[int(np.argmin(r[neg]))])
@@ -93,14 +102,24 @@ class _Tableau:
             ratios = self.T[pos, -1] / col[pos]
             best = float(np.min(ratios))
             candidates = pos[ratios <= best + tol]
-            if bland:
+            if use_bland:
                 # among ties pick the row whose basic variable has the smallest index
                 leaving_row = int(min(candidates, key=lambda i: self.basis[i]))
             else:
                 leaving_row = int(candidates[0])
+            step_len = float(self.T[leaving_row, -1])
             self.pivot(leaving_row, entering)
             it += 1
             self.iters += 1
+            # stall detection: a pivot on a zero rhs is degenerate (objective unchanged)
+            if step_len <= tol:
+                degenerate_streak += 1
+            else:
+                degenerate_streak = 0
+            if not use_bland and degenerate_streak >= 20:
+                use_bland = True
+                self.used_fallback = True
+                degenerate_streak = 0
         return "iteration_limit"
 
 
