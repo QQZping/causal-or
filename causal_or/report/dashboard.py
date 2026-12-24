@@ -220,6 +220,15 @@ def _kpis(results: Dict[str, Any]) -> str:
         kpis.append(("IV pricing profit ratio", _fmt(pricing["iv_controls"].get("profit_ratio"), 3),
                      f"price error {_fmt(pricing['iv_controls'].get('price_error'), 2)} vs OLS "
                      f"{_fmt(pricing.get('ols_no_controls', {}).get('price_error'), 2)}"))
+    ext_rows = results.get("extended", {}).get("rows", [])
+    if ext_rows:
+        n_pass = sum(1 for r in ext_rows if r.get("passed"))
+        kpis.append(("Extended checks passed", f"{n_pass}/{len(ext_rows)}",
+                     "econometrics, planning, quality and reliability growth"))
+        forecast_rows = [r for r in ext_rows if r.get("study") == "forecast-backtest"]
+        if forecast_rows:
+            kpis.append(("Forecast RMSE ratio", _fmt(forecast_rows[0].get("value"), 3),
+                         "Holt-Winters / seasonal naive (lower is better)"))
     if not kpis:
         return ""
     cards = []
@@ -406,6 +415,36 @@ def _prescriptive_section(results: Dict[str, Any]) -> str:
     )
 
 
+def _extended_section(results: Dict[str, Any]) -> str:
+    rows = results.get("extended", {}).get("rows", [])
+    if not rows:
+        return ""
+    trs = []
+    for r in rows:
+        ok = bool(r.get("passed"))
+        trs.append(
+            "<tr>"
+            f"<td>{_esc(r.get('domain', ''))}</td>"
+            f"<td>{_esc(r.get('study', ''))}</td>"
+            f"<td>{_esc(r.get('metric', ''))}</td>"
+            f"<td class='num'>{_fmt(r.get('value'))}</td>"
+            f"<td class='num'>{_fmt(r.get('reference'))}</td>"
+            f"<td class='num'>{_fmt(r.get('gap'))}</td>"
+            f"<td>{_status('PASS' if ok else 'FAIL', ok)}</td>"
+            "</tr>"
+        )
+    n_pass = sum(1 for r in rows if r.get("passed"))
+    return (
+        '<section id="extended"><h2>4. Extended studies: econometrics, planning and quality</h2>'
+        f'<p class="section-note">{n_pass}/{len(rows)} checks passed. Survival analysis, meta-analysis, '
+        "power calibration, mediation, dose-response and staggered DiD; forecasting backtests, lot sizing, "
+        "MRP netting, packing, crashing, routing, location and MDPs; SPC, capability, DOE and reliability growth.</p>"
+        '<div class="card scroll"><table><thead><tr><th>domain</th><th>study</th><th>metric</th>'
+        "<th class='num'>value</th><th class='num'>reference</th><th class='num'>gap</th><th>status</th>"
+        "</tr></thead><tbody>" + "".join(trs) + "</tbody></table></div></section>"
+    )
+
+
 def build_dashboard(results: Dict[str, Any], title: str = "CausalOR Command Center") -> str:
     """Render a complete self-contained HTML dashboard from benchmark results."""
     meta = results.get("meta", {})
@@ -419,6 +458,7 @@ def build_dashboard(results: Dict[str, Any], title: str = "CausalOR Command Cent
         _causal_section(results),
         _or_section(results),
         _prescriptive_section(results),
+        _extended_section(results),
     ])
     return (
         "<!DOCTYPE html>\n"
@@ -453,7 +493,7 @@ def load_results(results_dir: str) -> Dict[str, Any]:
     if (d / "summary.json").exists():
         meta = json.loads((d / "summary.json").read_text(encoding="utf-8")).get("meta", {})
     out: Dict[str, Any] = {"meta": meta}
-    for name in ("causal", "or", "prescriptive"):
+    for name in ("causal", "or", "prescriptive", "extended"):
         p = d / f"{name}.json"
         if p.exists():
             out[name] = json.loads(p.read_text(encoding="utf-8"))

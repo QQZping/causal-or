@@ -11,7 +11,7 @@
       "ci_low": 6.406842286808599,
       "ci_high": 7.272921403997001,
       "covered": false,
-      "runtime_ms": 0.1112669997382909
+      "runtime_ms": 0.11209800140932202
     },
     {
       "dataset": "factory_energy",
@@ -24,7 +24,7 @@
       "ci_low": 2.58496717957453,
       "ci_high": 3.9031497793154024,
       "covered": true,
-      "runtime_ms": 1.4510519977193326
+      "runtime_ms": 1.4740799961145967
     },
     {
       "dataset": "factory_energy",
@@ -37,7 +37,7 @@
       "ci_low": 3.2175858555577546,
       "ci_high": 3.5118360748224897,
       "covered": false,
-      "runtime_ms": 1.4781930076424032
+      "runtime_ms": 1.547890977235511
     },
     {
       "dataset": "factory_energy",
@@ -50,7 +50,7 @@
       "ci_low": 3.2419404823789377,
       "ci_high": 3.540388942402895,
       "covered": true,
-      "runtime_ms": 3.707709984155372
+      "runtime_ms": 3.6649380053859204
     },
     {
       "dataset": "factory_energy",
@@ -63,7 +63,7 @@
       "ci_low": 3.177931114236357,
       "ci_high": 3.471613643510968,
       "covered": false,
-      "runtime_ms": 0.3831569920293987
+      "runtime_ms": 0.4112650058232248
     },
     {
       "dataset": "factory_energy",
@@ -76,7 +76,7 @@
       "ci_low": 3.340290004244805,
       "ci_high": 3.4610775949976604,
       "covered": false,
-      "runtime_ms": 0.36967199412174523
+      "runtime_ms": 0.3961509792134166
     },
     {
       "dataset": "factory_energy",
@@ -89,7 +89,7 @@
       "ci_low": 3.335848654406276,
       "ci_high": 3.4564544998302384,
       "covered": false,
-      "runtime_ms": 1.4541230048052967
+      "runtime_ms": 1.4038319932296872
     },
     {
       "dataset": "factory_energy",
@@ -102,7 +102,7 @@
       "ci_low": 3.1988949987934956,
       "ci_high": 3.4841136694587456,
       "covered": false,
-      "runtime_ms": 1.2584920041263103
+      "runtime_ms": 1.3526029943022877
     },
     {
       "dataset": "factory_energy",
@@ -115,7 +115,7 @@
       "ci_low": 6.419682241563946,
       "ci_high": 7.293492536753904,
       "covered": false,
-      "runtime_ms": 0.08664198685437441
+      "runtime_ms": 0.11058800737373531
     },
     {
       "dataset": "factory_energy",
@@ -128,7 +128,7 @@
       "ci_low": 3.0376393683260363,
       "ci_high": 4.1647272858022895,
       "covered": true,
-      "runtime_ms": 1.2193699949420989
+      "runtime_ms": 1.2522699835244566
     },
     {
       "dataset": "factory_energy",
@@ -141,7 +141,7 @@
       "ci_low": 3.425913865089054,
       "ci_high": 3.720065590088045,
       "covered": true,
-      "runtime_ms": 1.4423310058191419
+      "runtime_ms": 1.483818981796503
     },
     {
       "dataset": "factory_energy",
@@ -154,7 +154,7 @@
       "ci_low": 3.4208707900087676,
       "ci_high": 3.717004725651485,
       "covered": true,
-      "runtime_ms": 3.475528006674722
+      "runtime_ms": 3.6687809915747494
     },
     {
       "dataset": "factory_energy",
@@ -167,7 +167,7 @@
       "ci_low": 3.3246151326113034,
       "ci_high": 3.622645677511233,
       "covered": true,
-      "runtime_ms": 0.36035000812262297
+      "runtime_ms": 0.3456559788901359
     },
     {
       "dataset": "factory_energy",
@@ -180,7 +180,7 @@
       "ci_low": 3.529701415193666,
       "ci_high": 3.651844615171416,
       "covered": true,
-      "runtime_ms": 0.36192400148138404
+      "runtime_ms": 0.4222950083203614
     },
     {
       "dataset": "factory_energy",
@@ -193,7 +193,7 @@
       "ci_low": 3.5257840852263396,
       "ci_high": 3.6477304495605862,
       "covered": true,
-      "runtime_ms": 1.3057799951639026
+      "runtime_ms": 1.4014090120326728
     },
     {
       "dataset": "factory_energy",
@@ -206,7 +206,7 @@
       "ci_low": 3.3315707968135295,
       "ci_high": 3.6165042622174037,
       "covered": true,
-      "runtime_ms": 1.1842569801956415
+      "runtime_ms": 1.3031770067755133
     },
     {
       "dataset": "factory_energy",
@@ -219,7 +219,7 @@
       "ci_low": 6.1337716597451175,
       "ci_high": 7.006025002484482,
       "covered": false,
-      "runtime_ms": 0.08504799916408956
+      "runtime_ms": 0.08818000787869096
     },
     {
       "dataset": "factory_energy",
@@ -232,7 +232,7 @@
       "ci_low": 3.0556555715006684,
       "ci_high": 4.185867906535631,
       "covered": true,
-      "runtime_ms": 1.079593988833949
+      "runtime_ms": 1.1092580098193139
     },
     {
       "dataset": "factory_energy",
@@ -245,7 +245,7 @@
       "ci_low": 3.477852038350763,
       "ci_high": 3.7638638876352717,
       "covered": true,
-      "runtime_ms": 1.3173040060792118
+      "runtime_ms": 1.3909139961469918
     },
     {
       "dataset": "factory_energy",
@@ -258,7 +258,7 @@
       "ci_low": 3.471530103414508,
       "ci_high": 3.760604100534891,
       "covered": true,
-      "runtime_ms": 3.216290002455935
+      "runtime_ms": 3.3232840069103986
     },
     {
       "dataset": "factory_energy",
@@ -271,7 +271,7 @@
       "ci_low": 3.418334667473628,
       "ci_high": 3.708525095228792,
       "covered": true,
-      "runtime_ms": 0.30615500872954726
+      "runtime_ms": 0.3220439830329269
     },
     {
       "dataset": "factory_energy",
@@ -284,7 +284,7 @@
       "ci_low": 3.5757565528331225,
       "ci_high": 3.7004962825741545,
       "covered": true,
-      "runtime_ms": 0.3685590054374188
+      "runtime_ms": 0.3874480025842786
     },
     {
       "dataset": "factory_energy",
@@ -297,7 +297,7 @@
       "ci_low": 3.57253333536841,
       "ci_high": 3.697135446251202,
       "covered": true,
-      "runtime_ms": 1.242502999957651
+      "runtime_ms": 1.3031939743086696
     },
     {
       "dataset": "factory_energy",
@@ -310,7 +310,7 @@
       "ci_low": 3.406288314296616,
       "ci_high": 3.690389150489136,
       "covered": true,
-      "runtime_ms": 1.197331992443651
+      "runtime_ms": 1.2750710011459887
     },
     {
       "dataset": "factory_energy",
@@ -323,7 +323,7 @@
       "ci_low": 6.615629331278657,
       "ci_high": 7.4976613672699814,
       "covered": false,
-      "runtime_ms": 0.08350901771336794
+      "runtime_ms": 0.0878690043464303
     },
     {
       "dataset": "factory_energy",
@@ -336,7 +336,7 @@
       "ci_low": 3.2617155506113797,
       "ci_high": 4.386079449275476,
       "covered": true,
-      "runtime_ms": 1.1764329974539578
+      "runtime_ms": 1.1968660110142082
     },
     {
       "dataset": "factory_energy",
@@ -349,7 +349,7 @@
       "ci_low": 3.56151085192989,
       "ci_high": 3.8555379805237853,
       "covered": true,
-      "runtime_ms": 1.4742940256837755
+      "runtime_ms": 1.4633190003223717
     },
     {
       "dataset": "factory_energy",
@@ -362,7 +362,7 @@
       "ci_low": 3.554077256201732,
       "ci_high": 3.853800859203771,
       "covered": true,
-      "runtime_ms": 3.5167910100426525
+      "runtime_ms": 3.603180026402697
     },
     {
       "dataset": "factory_energy",
@@ -375,7 +375,7 @@
       "ci_low": 3.4296608139374642,
       "ci_high": 3.7214447359277747,
       "covered": true,
-      "runtime_ms": 0.3057889989577234
+      "runtime_ms": 0.32771300175227225
     },
     {
       "dataset": "factory_energy",
@@ -388,7 +388,7 @@
       "ci_low": 3.63570127238116,
       "ci_high": 3.7644434803894744,
       "covered": true,
-      "runtime_ms": 0.36388300941325724
+      "runtime_ms": 0.40894202538765967
     },
     {
       "dataset": "factory_energy",
@@ -401,7 +401,7 @@
       "ci_low": 3.631555443672464,
       "ci_high": 3.760098841832081,
       "covered": true,
-      "runtime_ms": 1.320004987064749
+      "runtime_ms": 1.3810689852107316
     },
     {
       "dataset": "factory_energy",
@@ -414,7 +414,7 @@
       "ci_low": 3.429842384507052,
       "ci_high": 3.7126693400074693,
       "covered": true,
-      "runtime_ms": 1.1960709816776216
+      "runtime_ms": 1.270830020075664
     },
     {
       "dataset": "factory_energy",
@@ -427,7 +427,7 @@
       "ci_low": 6.220748177694922,
       "ci_high": 7.052929828572282,
       "covered": false,
-      "runtime_ms": 0.08334498852491379
+      "runtime_ms": 0.08892201003618538
     },
     {
       "dataset": "factory_energy",
@@ -440,7 +440,7 @@
       "ci_low": 3.162401175953614,
       "ci_high": 4.236176967016211,
       "covered": true,
-      "runtime_ms": 1.0592020116746426
+      "runtime_ms": 1.1084900179412216
     },
     {
       "dataset": "factory_energy",
@@ -453,7 +453,7 @@
       "ci_low": 3.44890241239985,
       "ci_high": 3.7527177307926762,
       "covered": true,
-      "runtime_ms": 1.3206400035414845
+      "runtime_ms": 1.3715999957639724
     },
     {
       "dataset": "factory_energy",
@@ -466,7 +466,7 @@
       "ci_low": 3.441224093006489,
       "ci_high": 3.745653364269378,
       "covered": true,
-      "runtime_ms": 3.240585996536538
+      "runtime_ms": 3.4545410017017275
     },
     {
       "dataset": "factory_energy",
@@ -479,7 +479,7 @@
       "ci_low": 3.420076785110232,
       "ci_high": 3.718286827891924,
       "covered": true,
-      "runtime_ms": 0.30820799292996526
+      "runtime_ms": 0.33208701643161476
     },
     {
       "dataset": "factory_energy",
@@ -492,7 +492,7 @@
       "ci_low": 3.5492709487753284,
       "ci_high": 3.6718044826592733,
       "covered": true,
-      "runtime_ms": 0.3692129976116121
+      "runtime_ms": 0.39720602217130363
     },
     {
       "dataset": "factory_energy",
@@ -505,7 +505,7 @@
       "ci_low": 3.5455463290001012,
       "ci_high": 3.66794936909881,
       "covered": true,
-      "runtime_ms": 1.2493079993873835
+      "runtime_ms": 1.3258190010674298
     },
     {
       "dataset": "factory_energy",
@@ -518,7 +518,7 @@
       "ci_low": 3.4125864928433742,
       "ci_high": 3.699077443208509,
       "covered": true,
-      "runtime_ms": 1.1961399868596345
+      "runtime_ms": 1.3196130166761577
     },
     {
       "dataset": "maintenance_uplift",
@@ -531,7 +531,7 @@
       "ci_low": 3.2093998242574964,
       "ci_high": 4.1337396937776765,
       "covered": false,
-      "runtime_ms": 0.08574299863539636
+      "runtime_ms": 0.0883920001797378
     },
     {
       "dataset": "maintenance_uplift",
@@ -544,7 +544,7 @@
       "ci_low": 1.630139451056975,
       "ci_high": 2.722927927791909,
       "covered": true,
-      "runtime_ms": 1.1343189980834723
+      "runtime_ms": 1.1908859887626022
     },
     {
       "dataset": "maintenance_uplift",
@@ -557,7 +557,7 @@
       "ci_low": 1.8641855384780748,
       "ci_high": 2.0708743094041537,
       "covered": true,
-      "runtime_ms": 1.379672990879044
+      "runtime_ms": 1.4656569983344525
     },
     {
       "dataset": "maintenance_uplift",
@@ -570,7 +570,7 @@
       "ci_low": 1.8635593498015903,
       "ci_high": 2.0727463722409074,
       "covered": true,
-      "runtime_ms": 3.4314000222366303
+      "runtime_ms": 3.5801549965981394
     },
     {
       "dataset": "maintenance_uplift",
@@ -583,7 +583,7 @@
       "ci_low": 2.0827340953952374,
       "ci_high": 2.2951017792966284,
       "covered": false,
-      "runtime_ms": 0.3042349999304861
+      "runtime_ms": 0.3279480151832104
     },
     {
       "dataset": "maintenance_uplift",
@@ -596,7 +596,7 @@
       "ci_low": 1.9074948446924123,
       "ci_high": 2.007627483007385,
       "covered": true,
-      "runtime_ms": 0.360837992047891
+      "runtime_ms": 0.3791240160353482
     },
     {
       "dataset": "maintenance_uplift",
@@ -609,7 +609,7 @@
       "ci_low": 1.905853733183328,
       "ci_high": 2.0060351144746282,
       "covered": true,
-      "runtime_ms": 1.3138820067979395
+      "runtime_ms": 1.3910539855714887
     },
     {
       "dataset": "maintenance_uplift",
@@ -622,7 +622,7 @@
       "ci_low": 2.08606140359256,
       "ci_high": 2.2890664721005676,
       "covered": false,
-      "runtime_ms": 1.2008410121779889
+      "runtime_ms": 1.2726730201393366
     },
     {
       "dataset": "maintenance_uplift",
@@ -635,7 +635,7 @@
       "ci_low": 3.220389267938623,
       "ci_high": 4.210291051288658,
       "covered": false,
-      "runtime_ms": 0.08425899432040751
+      "runtime_ms": 0.08971098577603698
     },
     {
       "dataset": "maintenance_uplift",
@@ -648,7 +648,7 @@
       "ci_low": 1.2716503599514777,
       "ci_high": 2.699698772993992,
       "covered": true,
-      "runtime_ms": 1.1572130024433136
+      "runtime_ms": 1.2224639940541238
     },
     {
       "dataset": "maintenance_uplift",
@@ -661,7 +661,7 @@
       "ci_low": 1.9033818896180394,
       "ci_high": 2.1425587447374563,
       "covered": false,
-      "runtime_ms": 1.4004640106577426
+      "runtime_ms": 1.5059960132930428
     },
     {
       "dataset": "maintenance_uplift",
@@ -674,7 +674,7 @@
       "ci_low": 1.8684949250774705,
       "ci_high": 2.1260593249594852,
       "covered": true,
-      "runtime_ms": 3.3993649994954467
+      "runtime_ms": 3.6746409896295518
     },
     {
       "dataset": "maintenance_uplift",
@@ -687,7 +687,7 @@
       "ci_low": 2.115056997215351,
       "ci_high": 2.3346069841714088,
       "covered": false,
-      "runtime_ms": 0.3299069940112531
+      "runtime_ms": 0.3344129945617169
     },
     {
       "dataset": "maintenance_uplift",
@@ -700,7 +700,7 @@
       "ci_low": 1.9609279137550442,
       "ci_high": 2.063888291491032,
       "covered": false,
-      "runtime_ms": 0.3700740053318441
+      "runtime_ms": 0.3843250160571188
     },
     {
       "dataset": "maintenance_uplift",
@@ -713,7 +713,7 @@
       "ci_low": 1.9597099500012476,
       "ci_high": 2.0627155502888304,
       "covered": false,
-      "runtime_ms": 1.3450679834932089
+      "runtime_ms": 1.3501860084943473
     },
     {
       "dataset": "maintenance_uplift",
@@ -726,7 +726,7 @@
       "ci_low": 2.1272945607344234,
       "ci_high": 2.3327646943980707,
       "covered": false,
-      "runtime_ms": 1.1960559932049364
+      "runtime_ms": 1.3027329987380654
     },
     {
       "dataset": "maintenance_uplift",
@@ -739,7 +739,7 @@
       "ci_low": 3.111376943982799,
       "ci_high": 4.050447839249573,
       "covered": false,
-      "runtime_ms": 0.08445099228993058
+      "runtime_ms": 0.08690499817021191
     },
     {
       "dataset": "maintenance_uplift",
@@ -752,7 +752,7 @@
       "ci_low": 1.3182076941468752,
       "ci_high": 2.5646179241194735,
       "covered": true,
-      "runtime_ms": 1.1482949776109308
+      "runtime_ms": 1.2033500242978334
     },
     {
       "dataset": "maintenance_uplift",
@@ -765,7 +765,7 @@
       "ci_low": 1.7705150126485965,
       "ci_high": 1.9864121973803561,
       "covered": true,
-      "runtime_ms": 1.3822570035699755
+      "runtime_ms": 1.4721309999004006
     },
     {
       "dataset": "maintenance_uplift",
@@ -778,7 +778,7 @@
       "ci_low": 1.7483730688117303,
       "ci_high": 1.976136342543722,
       "covered": true,
-      "runtime_ms": 3.3807160216383636
+      "runtime_ms": 3.5840619821101427
     },
     {
       "dataset": "maintenance_uplift",
@@ -791,7 +791,7 @@
       "ci_low": 2.04788213446737,
       "ci_high": 2.2679201269299716,
       "covered": false,
-      "runtime_ms": 0.30294398311525583
+      "runtime_ms": 0.32039600773714483
     },
     {
       "dataset": "maintenance_uplift",
@@ -804,7 +804,7 @@
       "ci_low": 1.8304800867753057,
       "ci_high": 1.9405036048758304,
       "covered": true,
-      "runtime_ms": 0.36598299629986286
+      "runtime_ms": 0.38510598824359477
     },
     {
       "dataset": "maintenance_uplift",
@@ -817,7 +817,7 @@
       "ci_low": 1.828833159059863,
       "ci_high": 1.938908824892219,
       "covered": true,
-      "runtime_ms": 1.3053599977865815
+      "runtime_ms": 1.38136200257577
     },
     {
       "dataset": "maintenance_uplift",
@@ -830,7 +830,7 @@
       "ci_low": 2.0495687797169793,
       "ci_high": 2.2589166530573714,
       "covered": false,
-      "runtime_ms": 1.2033329985570163
+      "runtime_ms": 1.3302710140123963
     },
     {
       "dataset": "maintenance_uplift",
@@ -843,7 +843,7 @@
       "ci_low": 2.9773698043647743,
       "ci_high": 3.9094173860832404,
       "covered": false,
-      "runtime_ms": 0.09852400398813188
+      "runtime_ms": 0.09019501158036292
     },
     {
       "dataset": "maintenance_uplift",
@@ -856,7 +856,7 @@
       "ci_low": 1.5326585492694478,
       "ci_high": 2.5835926233023456,
       "covered": true,
-      "runtime_ms": 1.1726290103979409
+      "runtime_ms": 1.2352720077615231
     },
     {
       "dataset": "maintenance_uplift",
@@ -869,7 +869,7 @@
       "ci_low": 1.8413964249732582,
       "ci_high": 2.0582458874902803,
       "covered": true,
-      "runtime_ms": 1.3951440050732344
+      "runtime_ms": 1.5200279885903
     },
     {
       "dataset": "maintenance_uplift",
@@ -882,7 +882,7 @@
       "ci_low": 1.8159458881893924,
       "ci_high": 2.048764453907519,
       "covered": true,
-      "runtime_ms": 3.326350008137524
+      "runtime_ms": 3.5827950050588697
     },
     {
       "dataset": "maintenance_uplift",
@@ -895,7 +895,7 @@
       "ci_low": 2.0301106576401713,
       "ci_high": 2.2434036344442685,
       "covered": false,
-      "runtime_ms": 0.30428500031121075
+      "runtime_ms": 0.3301010001450777
     },
     {
       "dataset": "maintenance_uplift",
@@ -908,7 +908,7 @@
       "ci_low": 1.9149234596265294,
       "ci_high": 2.0153089695018003,
       "covered": false,
-      "runtime_ms": 0.35937700886279345
+      "runtime_ms": 0.38270698860287666
     },
     {
       "dataset": "maintenance_uplift",
@@ -921,7 +921,7 @@
       "ci_low": 1.9131313918601096,
       "ci_high": 2.013570943201716,
       "covered": false,
-      "runtime_ms": 1.3169459998607635
+      "runtime_ms": 1.3973759778309613
     },
     {
       "dataset": "maintenance_uplift",
@@ -934,7 +934,7 @@
       "ci_low": 2.0327417784211677,
       "ci_high": 2.238959164029892,
       "covered": false,
-      "runtime_ms": 1.1912990012206137
+      "runtime_ms": 1.2799649848602712
     },
     {
       "dataset": "maintenance_uplift",
@@ -947,7 +947,7 @@
       "ci_low": 3.1183277706554975,
       "ci_high": 4.027853603203063,
       "covered": false,
-      "runtime_ms": 0.08269899990409613
+      "runtime_ms": 0.09046602644957602
     },
     {
       "dataset": "maintenance_uplift",
@@ -960,7 +960,7 @@
       "ci_low": 1.3812412182604468,
       "ci_high": 2.574818393085819,
       "covered": true,
-      "runtime_ms": 1.1416059860493988
+      "runtime_ms": 1.2451279908418655
     },
     {
       "dataset": "maintenance_uplift",
@@ -973,7 +973,7 @@
       "ci_low": 1.7990265334601185,
       "ci_high": 2.0331119716552237,
       "covered": true,
-      "runtime_ms": 1.3903070066589862
+      "runtime_ms": 1.520141988294199
     },
     {
       "dataset": "maintenance_uplift",
@@ -986,7 +986,7 @@
       "ci_low": 1.7981195796323914,
       "ci_high": 2.032331717950319,
       "covered": true,
-      "runtime_ms": 3.380448993993923
+      "runtime_ms": 3.5932800092268735
     },
     {
       "dataset": "maintenance_uplift",
@@ -999,7 +999,7 @@
       "ci_low": 2.033021355173889,
       "ci_high": 2.2537976309821,
       "covered": false,
-      "runtime_ms": 0.30814300407655537
+      "runtime_ms": 0.3408179909456521
     },
     {
       "dataset": "maintenance_uplift",
@@ -1012,7 +1012,7 @@
       "ci_low": 1.8683334219839325,
       "ci_high": 1.973022821766691,
       "covered": true,
-      "runtime_ms": 0.35865401150658727
+      "runtime_ms": 0.3965130017604679
     },
     {
       "dataset": "maintenance_uplift",
@@ -1025,7 +1025,7 @@
       "ci_low": 1.8667818248729904,
       "ci_high": 1.971540900739698,
       "covered": true,
-      "runtime_ms": 1.3083980011288077
+      "runtime_ms": 1.4172509836498648
     },
     {
       "dataset": "maintenance_uplift",
@@ -1038,7 +1038,7 @@
       "ci_low": 2.0325470406751083,
       "ci_high": 2.2405601572195555,
       "covered": false,
-      "runtime_ms": 1.1957670212723315
+      "runtime_ms": 1.310220017330721
     }
   ],
   "summary": [
@@ -1053,7 +1053,7 @@
       "mae": 3.2050379057477847,
       "coverage": 0.0,
       "mean_ci_width": 0.8652712883972817,
-      "mean_runtime_ms": 0.08996219839900732
+      "mean_runtime_ms": 0.0975314062088728
     },
     {
       "dataset": "factory_energy",
@@ -1066,7 +1066,7 @@
       "mae": 0.1272076280529853,
       "coverage": 1.0,
       "mean_ci_width": 1.154724508395756,
-      "mean_runtime_ms": 1.1971301981247962
+      "mean_runtime_ms": 1.2281928036827594
     },
     {
       "dataset": "factory_energy",
@@ -1079,7 +1079,7 @@
       "mae": 0.05748406553691732,
       "coverage": 0.8,
       "mean_ci_width": 0.29445124810699125,
-      "mean_runtime_ms": 1.4065524097532034
+      "mean_runtime_ms": 1.45150859025307
     },
     {
       "dataset": "factory_energy",
@@ -1092,7 +1092,7 @@
       "mae": 0.05152205281801638,
       "coverage": 1.0,
       "mean_ci_width": 0.2975618534103971,
-      "mean_runtime_ms": 3.431380999973044
+      "mean_runtime_ms": 3.5429448063950986
     },
     {
       "dataset": "factory_energy",
@@ -1105,7 +1105,7 @@
       "mae": 0.08801217017245966,
       "coverage": 0.8,
       "mean_ci_width": 0.29437949334034136,
-      "mean_runtime_ms": 0.3327318001538515
+      "mean_runtime_ms": 0.3477529971860349
     },
     {
       "dataset": "factory_energy",
@@ -1118,7 +1118,7 @@
       "mae": 0.05475814151336093,
       "coverage": 0.8,
       "mean_ci_width": 0.12378925247277942,
-      "mean_runtime_ms": 0.3666502016130835
+      "mean_runtime_ms": 0.40240840753540397
     },
     {
       "dataset": "factory_energy",
@@ -1131,7 +1131,7 @@
       "mae": 0.05259601101719591,
       "coverage": 0.8,
       "mean_ci_width": 0.12362015177986532,
-      "mean_runtime_ms": 1.3143437972757965
+      "mean_runtime_ms": 1.3630645931698382
     },
     {
       "dataset": "factory_energy",
@@ -1144,7 +1144,7 @@
       "mae": 0.08873879260557169,
       "coverage": 0.8,
       "mean_ci_width": 0.2847141756254393,
-      "mean_runtime_ms": 1.2064583890605718
+      "mean_runtime_ms": 1.3042588077951223
     },
     {
       "dataset": "maintenance_uplift",
@@ -1157,7 +1157,7 @@
       "mae": 1.686722802907432,
       "coverage": 0.0,
       "mean_ci_width": 0.9389771924806043,
-      "mean_runtime_ms": 0.08713519782759249
+      "mean_runtime_ms": 0.08913380443118513
     },
     {
       "dataset": "maintenance_uplift",
@@ -1170,7 +1170,7 @@
       "mae": 0.11781677582516781,
       "coverage": 1.0,
       "mean_ci_width": 1.2023516737216633,
-      "mean_runtime_ms": 1.1508123949170113
+      "mean_runtime_ms": 1.2194200011435896
     },
     {
       "dataset": "maintenance_uplift",
@@ -1183,7 +1183,7 @@
       "mae": 0.05490318375714405,
       "coverage": 0.8,
       "mean_ci_width": 0.22253954229787656,
-      "mean_runtime_ms": 1.3895690033677965
+      "mean_runtime_ms": 1.496790797682479
     },
     {
       "dataset": "maintenance_uplift",
@@ -1196,7 +1196,7 @@
       "mae": 0.04980643632526745,
       "coverage": 1.0,
       "mean_ci_width": 0.23230908001787548,
-      "mean_runtime_ms": 3.3836560091003776
+      "mean_runtime_ms": 3.6029865965247154
     },
     {
       "dataset": "maintenance_uplift",
@@ -1209,7 +1209,7 @@
       "mae": 0.2602250239989312,
       "coverage": 0.0,
       "mean_ci_width": 0.2172049831864717,
-      "mean_runtime_ms": 0.30990279628895223
+      "mean_runtime_ms": 0.3307352017145604
     },
     {
       "dataset": "maintenance_uplift",
@@ -1222,7 +1222,7 @@
       "mae": 0.052564682064431434,
       "coverage": 0.6,
       "mean_ci_width": 0.10363828876190295,
-      "mean_runtime_ms": 0.36298520280979574
+      "mean_runtime_ms": 0.38555500213988125
     },
     {
       "dataset": "maintenance_uplift",
@@ -1235,7 +1235,7 @@
       "mae": 0.05167007311410896,
       "coverage": 0.6,
       "mean_ci_width": 0.10369225492391058,
-      "mean_runtime_ms": 1.3179307978134602
+      "mean_runtime_ms": 1.3874457916244864
     },
     {
       "dataset": "maintenance_uplift",
@@ -1248,7 +1248,7 @@
       "mae": 0.2587095548218612,
       "coverage": 0.0,
       "mean_ci_width": 0.20641071553304363,
-      "mean_runtime_ms": 1.1974592052865773
+      "mean_runtime_ms": 1.299172407016158
     }
   ]
 }

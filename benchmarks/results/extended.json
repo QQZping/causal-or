@@ -1,0 +1,268 @@
+{
+  "rows": [
+    {
+      "domain": "causal-extended",
+      "study": "cox-ph",
+      "metric": "abs_error_hazard_ratio",
+      "value": 0.05829700638713031,
+      "reference": 0.0,
+      "gap": 0.05829700638713031,
+      "passed": true,
+      "extra": {
+        "hr_hat": 0.5417029936128697,
+        "hr_true": 0.6,
+        "concordance": 0.6564152835766784
+      }
+    },
+    {
+      "domain": "causal-extended",
+      "study": "rmst-difference",
+      "metric": "p_value",
+      "value": 3.892508790156988e-08,
+      "reference": 0.0,
+      "gap": 3.892508790156988e-08,
+      "passed": true,
+      "extra": {
+        "rmst_gain": 41.7715608845441,
+        "ci": [
+          26.87421489519636,
+          56.66890687389184
+        ]
+      }
+    },
+    {
+      "domain": "causal-extended",
+      "study": "meta-analysis",
+      "metric": "abs_error_pooled_effect",
+      "value": 0.009302268024239058,
+      "reference": 0.0,
+      "gap": 0.009302268024239058,
+      "passed": true,
+      "extra": {
+        "estimate": 0.5093022680242391,
+        "se": 0.02622461474519294,
+        "i2": 0.0
+      }
+    },
+    {
+      "domain": "causal-extended",
+      "study": "power-calibration",
+      "metric": "abs_error_empirical_power_vs_0.8",
+      "value": 0.023333333333333317,
+      "reference": 0.0,
+      "gap": 0.023333333333333317,
+      "passed": true,
+      "extra": {
+        "empirical_power": 0.8233333333333334,
+        "n_per_arm": 63
+      }
+    },
+    {
+      "domain": "causal-extended",
+      "study": "mediation",
+      "metric": "abs_error_indirect_effect",
+      "value": 0.056247750432993904,
+      "reference": 0.0,
+      "gap": 0.056247750432993904,
+      "passed": true,
+      "extra": {
+        "direct": 0.4806727071196475,
+        "indirect": 0.4237522495670061,
+        "total": 0.9044249566866536
+      }
+    },
+    {
+      "domain": "causal-extended",
+      "study": "gps-dose-response",
+      "metric": "abs_error_slope",
+      "value": 0.004570113736264592,
+      "reference": 0.0,
+      "gap": 0.004570113736264592,
+      "passed": true,
+      "extra": {
+        "slope": 0.7954298862637355,
+        "se_slope": 0.014205646495577033
+      }
+    },
+    {
+      "domain": "causal-extended",
+      "study": "staggered-did",
+      "metric": "abs_error_overall_att",
+      "value": 0.014068127390158836,
+      "reference": 0.0,
+      "gap": 0.014068127390158836,
+      "passed": true,
+      "extra": {
+        "att_hat": 1.3488350984162927,
+        "att_true": 1.3629032258064515,
+        "se": 0.0751265773003168
+      }
+    },
+    {
+      "domain": "planning",
+      "study": "forecast-backtest",
+      "metric": "rmse_ratio_holt_winters_vs_seasonal_naive",
+      "value": 0.8857738846393545,
+      "reference": 1.0,
+      "gap": -0.11422611536064553,
+      "passed": true,
+      "extra": {
+        "rmse_hw": 12.041492781414407,
+        "rmse_seasonal_naive": 13.594319035853193
+      }
+    },
+    {
+      "domain": "planning",
+      "study": "wagner-whitin-dp",
+      "metric": "max_abs_gap_vs_bruteforce",
+      "value": 0.0,
+      "reference": 0.0,
+      "gap": 0.0,
+      "passed": true,
+      "extra": {}
+    },
+    {
+      "domain": "planning",
+      "study": "mrp-netting",
+      "metric": "max_inventory_identity_residual",
+      "value": 0.0,
+      "reference": 0.0,
+      "gap": 0.0,
+      "passed": true,
+      "extra": {
+        "exceptions": 2,
+        "items": 3
+      }
+    },
+    {
+      "domain": "planning",
+      "study": "bin-packing-exact",
+      "metric": "mean_ffd_gap_to_optimum",
+      "value": 0.041666666666666664,
+      "reference": 0.0,
+      "gap": 0.041666666666666664,
+      "passed": true,
+      "extra": {
+        "lower_bound_example": 2
+      }
+    },
+    {
+      "domain": "planning",
+      "study": "cpm-crashing",
+      "metric": "abs_achieved_minus_target",
+      "value": 0.0,
+      "reference": 0.0,
+      "gap": 0.0,
+      "passed": true,
+      "extra": {
+        "cost": 2.0,
+        "crashed": {
+          "B": 1.0
+        }
+      }
+    },
+    {
+      "domain": "planning",
+      "study": "tsp-nn2opt",
+      "metric": "mean_gap_to_held_karp_exact",
+      "value": 0.0008049216163467099,
+      "reference": 0.0,
+      "gap": 0.0008049216163467099,
+      "passed": true,
+      "extra": {
+        "instances": 5
+      }
+    },
+    {
+      "domain": "planning",
+      "study": "vrp-clarke-wright",
+      "metric": "distance_saved_fraction_vs_singletons",
+      "value": 0.7163627873987413,
+      "reference": 0.0,
+      "gap": 0.7163627873987413,
+      "passed": true,
+      "extra": {
+        "vehicles": 3,
+        "customers": 15
+      }
+    },
+    {
+      "domain": "planning",
+      "study": "geometric-median",
+      "metric": "objective_excess_over_scipy",
+      "value": 0.0,
+      "reference": 0.0,
+      "gap": 0.0,
+      "passed": true,
+      "extra": {}
+    },
+    {
+      "domain": "planning",
+      "study": "mdp-value-vs-policy-iteration",
+      "metric": "max_abs_value_gap",
+      "value": 8.696900977156474e-10,
+      "reference": 0.0,
+      "gap": 8.696900977156474e-10,
+      "passed": true,
+      "extra": {}
+    },
+    {
+      "domain": "quality",
+      "study": "cusum-shift-detection",
+      "metric": "detection_delay_subgroups",
+      "value": 1.0,
+      "reference": 0.0,
+      "gap": 1.0,
+      "passed": true,
+      "extra": {
+        "signals": [
+          26,
+          28,
+          30,
+          32
+        ]
+      }
+    },
+    {
+      "domain": "quality",
+      "study": "process-capability",
+      "metric": "abs_error_cpk_vs_1",
+      "value": 0.01148584686848031,
+      "reference": 0.0,
+      "gap": 0.01148584686848031,
+      "passed": true,
+      "extra": {
+        "cp": 0.9927111398933552,
+        "cpk": 0.9885141531315197,
+        "sigma_within": 1.0073423776703339
+      }
+    },
+    {
+      "domain": "quality",
+      "study": "factorial-doe",
+      "metric": "max_abs_coef_error",
+      "value": 0.049958498692643794,
+      "reference": 0.0,
+      "gap": 0.049958498692643794,
+      "passed": true,
+      "extra": {
+        "active_terms": [
+          "x1"
+        ]
+      }
+    },
+    {
+      "domain": "quality",
+      "study": "crow-amsaa-growth",
+      "metric": "abs_error_beta",
+      "value": 0.0077972750925940915,
+      "reference": 0.0,
+      "gap": 0.0077972750925940915,
+      "passed": true,
+      "extra": {
+        "beta_hat": 1.592202724907406,
+        "n_failures": 81
+      }
+    }
+  ]
+}

@@ -6,6 +6,23 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-24
+
+### Added
+- `causal_or.eval.benchmark.benchmark_extended`: 20 verification rows covering Cox PH
+  hazard ratio recovery, RMST difference, meta-analysis pooling, empirical power
+  calibration, mediation, GPS dose-response, staggered DiD, forecast backtest vs seasonal
+  naive, Wagner-Whitin vs brute force, MRP inventory identity, FFD packing gap, crashing
+  target accuracy, 2-opt TSP gap to Held-Karp, Clarke-Wright savings, geometric median
+  vs scipy, MDP value vs policy iteration, CUSUM shift detection delay, process
+  capability recovery, factorial coefficient recovery and Crow-AMSAA beta recovery.
+- CLI subcommands: `survival`, `forecast`, `project`, `mrp`, `spc`, `doe`, `meta`.
+- Dashboard section "Extended studies" with PASS/FAIL table, plus KPI cards for extended
+  checks and forecast RMSE ratio; `load_results` includes `extended.json`.
+- Examples 09-15 (survival trial, forecast backtest, project crashing, MRP explosion,
+  SPC quality, DOE factorial, meta-analysis).
+- 9 new tests (CLI, benchmark and dashboard coverage).
+
 ## [1.3.0] - 2026-12-24
 
 ### Added
@@ -299,7 +316,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/QQZping/causal-or/releases/tag/v1.4.0
 [1.3.0]: https://github.com/QQZping/causal-or/releases/tag/v1.3.0
 [1.2.0]: https://github.com/QQZping/causal-or/releases/tag/v1.2.0
 [1.1.0]: https://github.com/QQZping/causal-or/releases/tag/v1.1.0
