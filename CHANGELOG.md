@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
+### Added
+- `causal_or.causal.dr`: `AIPWEstimator` (ATE and ATT) with cross-fitting option and
+  doubly robust scores, `naive_difference` benchmark.
+- `causal_or.causal.dml`: `DoubleMLPLR` partially linear model with Neyman-orthogonal
+  scores, K-fold cross-fitting, continuous or binary treatment, pluggable learners.
+- `causal_or.causal.uplift`: Qini curves, AUUC, Qini coefficient, uplift@k,
+  `UpliftModel` (T/X/S learners) and AIPW policy-value evaluation (`evaluate_policy`,
+  `best_threshold`).
+- 21 new tests: double robustness under a misspecified outcome model, cross-fit
+  reproducibility, nonlinear nuisance learners, oracle vs random vs anti-ranking Qini,
+  policy-value consistency.
+
 ## [0.2.1] - 2026-12-24
 
 ### Fixed
@@ -51,7 +65,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/QQZping/causal-or/releases/tag/v0.3.0
 [0.2.1]: https://github.com/QQZping/causal-or/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/QQZping/causal-or/releases/tag/v0.2.0
 [0.1.0]: https://github.com/QQZping/causal-or/releases/tag/v0.1.0

@@ -18,6 +18,19 @@ from .outcome import (
     XLearner,
 )
 from .matching import NearestNeighborMatching
+from .dr import AIPWEstimator, naive_difference
+from .dml import DoubleMLPLR
+from .uplift import (
+    UpliftModel,
+    PolicyValue,
+    auuc,
+    best_threshold,
+    evaluate_policy,
+    qini_coefficient,
+    qini_curve,
+    random_auuc,
+    uplift_at_k,
+)
 
 __all__ = [
     "CausalEstimate",
@@ -38,4 +51,16 @@ __all__ = [
     "SLearner",
     "XLearner",
     "NearestNeighborMatching",
+    "AIPWEstimator",
+    "naive_difference",
+    "DoubleMLPLR",
+    "UpliftModel",
+    "PolicyValue",
+    "auuc",
+    "best_threshold",
+    "evaluate_policy",
+    "qini_coefficient",
+    "qini_curve",
+    "random_auuc",
+    "uplift_at_k",
 ]
