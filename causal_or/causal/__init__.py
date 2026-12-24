@@ -24,6 +24,35 @@ from .did import DiD2x2, EventStudyResult, TwoWayFixedEffects, event_study
 from .iv import IV2SLS, wald_iv_estimate
 from .rdd import LocalLinearRDD, RDResult, bandwidth_loocv, density_balance_test, kernel_weights, local_linear_at
 from .synth import SyntheticControl, SyntheticControlResult
+from .sensitivity import (
+    RosenbaumResult,
+    e_value_rr,
+    e_value_standardized,
+    minimum_detectable_bias,
+    rosenbaum_bounds,
+)
+from .refute import (
+    RefutationResult,
+    refute_placebo_outcome,
+    refute_placebo_treatment,
+    refute_random_confounder,
+    refute_subset,
+    run_refutations,
+    summarize_refutations,
+)
+from .diagnostics import (
+    balance_summary,
+    overlap_histogram,
+    smd_table,
+    standardized_mean_difference,
+    weighted_smd_table,
+)
+from .discovery import (
+    CausalGraph,
+    partial_correlation,
+    pc_algorithm,
+    structural_hamming_distance,
+)
 from .uplift import (
     UpliftModel,
     PolicyValue,
@@ -72,6 +101,27 @@ __all__ = [
     "local_linear_at",
     "SyntheticControl",
     "SyntheticControlResult",
+    "RosenbaumResult",
+    "e_value_rr",
+    "e_value_standardized",
+    "minimum_detectable_bias",
+    "rosenbaum_bounds",
+    "RefutationResult",
+    "refute_placebo_outcome",
+    "refute_placebo_treatment",
+    "refute_random_confounder",
+    "refute_subset",
+    "run_refutations",
+    "summarize_refutations",
+    "balance_summary",
+    "overlap_histogram",
+    "smd_table",
+    "standardized_mean_difference",
+    "weighted_smd_table",
+    "CausalGraph",
+    "partial_correlation",
+    "pc_algorithm",
+    "structural_hamming_distance",
     "UpliftModel",
     "PolicyValue",
     "auuc",
