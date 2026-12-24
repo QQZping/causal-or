@@ -241,6 +241,18 @@ def cmd_benchmark(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_dashboard(args: argparse.Namespace) -> int:
+    from .report import load_results, write_dashboard
+
+    results = load_results(args.results)
+    if not results.get("causal", {}).get("summary") and not results.get("or", {}).get("rows"):
+        print(f"no benchmark results found in {args.results}; run `causal-or benchmark --suite all --out ...` first")
+        return 1
+    path = write_dashboard(results, args.out)
+    print(f"dashboard written to {path}")
+    return 0
+
+
 def cmd_demo(args: argparse.Namespace) -> int:
     print("causal-or demo: from plant data to a maintenance plan\n")
     from .causal import AIPWEstimator, XLearner
@@ -324,6 +336,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--markdown", default=None)
     s.add_argument("--seed", type=int, default=0)
     s.set_defaults(func=cmd_benchmark)
+
+    s = sub.add_parser("dashboard", help="render the HTML dashboard from benchmark results")
+    s.add_argument("--results", default="benchmarks/results")
+    s.add_argument("--out", default="docs/dashboard.html")
+    s.set_defaults(func=cmd_dashboard)
 
     s = sub.add_parser("demo", help="two-minute guided tour")
     s.add_argument("--seed", type=int, default=0)
