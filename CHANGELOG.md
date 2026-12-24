@@ -6,6 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-24
+
+### Added
+- `causal_or.causal.sensitivity`: E-values (risk ratio and standardised difference with
+  confidence-limit E-value), Rosenbaum-style sign-test bounds for matched pairs with
+  critical Gamma, minimum detectable bias.
+- `causal_or.causal.refute`: permutation placebo tests (treatment and outcome), random
+  confounder, subset stability, `run_refutations` battery and summary.
+- `causal_or.causal.diagnostics`: SMD table, balance summary, weighted (IPW) SMD table,
+  propensity overlap histogram.
+- `causal_or.causal.discovery`: partial-correlation CI test, PC algorithm with stable
+  skeleton pruning, v-structures and Meek rules R1-R3, structural Hamming distance and
+  networkx export.
+- 25 new tests.
+
 ## [0.6.0] - 2026-12-24
 
 ### Added
@@ -112,7 +127,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/QQZping/causal-or/releases/tag/v0.7.0
 [0.6.0]: https://github.com/QQZping/causal-or/releases/tag/v0.6.0
 [0.5.0]: https://github.com/QQZping/causal-or/releases/tag/v0.5.0
 [0.4.0]: https://github.com/QQZping/causal-or/releases/tag/v0.4.0
