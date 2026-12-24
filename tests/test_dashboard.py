@@ -29,11 +29,21 @@ class _TagCounter(HTMLParser):
 
 def _small_results():
     causal = benchmark_causal(n_rep=1, n=600, seed=0, datasets=("factory_energy",))
+    extended = {"rows": [
+        {"domain": "causal-extended", "study": "cox-ph", "metric": "abs_error_hazard_ratio",
+         "value": 0.05, "reference": 0.0, "gap": 0.05, "passed": True},
+        {"domain": "planning", "study": "forecast-backtest",
+         "metric": "rmse_ratio_holt_winters_vs_seasonal_naive", "value": 0.88, "reference": 1.0,
+         "gap": -0.12, "passed": True},
+        {"domain": "quality", "study": "toy-check", "metric": "demonstration_failure",
+         "value": 1.0, "reference": 0.0, "gap": 1.0, "passed": False},
+    ]}
     return {
         "meta": {"version": "9.9.9", "seed": 0, "timestamp": "2026-01-01T00:00:00Z", "runtime_s": 1.23},
         "causal": causal,
         "or": benchmark_or(seed=0),
         "prescriptive": benchmark_prescriptive(seed=0),
+        "extended": extended,
     }
 
 
@@ -89,6 +99,11 @@ class TestDashboard(unittest.TestCase):
         self.assertIn("1. Causal estimator leaderboard", h)
         self.assertIn("2. Operations research solver verification", h)
         self.assertIn("3. Prescriptive value", h)
+        self.assertIn("4. Extended studies", h)
+        self.assertIn("cox-ph", h)
+        self.assertIn("toy-check", h)
+        self.assertIn(">FAIL<", h)
+        self.assertIn(">PASS<", h)
         for token in ("aipw", "naive", "simplex-lp", "job-shop-sa(FT06)", "causal_x_learner", "IV pricing"):
             self.assertIn(token, h, token)
         # self-contained: no external resources
@@ -109,6 +124,9 @@ class TestDashboard(unittest.TestCase):
         self.assertIn("FT06 makespan (SA)", h)
         self.assertIn("Maintenance targeting lift", h)
         self.assertIn("IV pricing profit ratio", h)
+        self.assertIn("Extended checks passed", h)
+        self.assertIn("2/3", h)
+        self.assertIn("Forecast RMSE ratio", h)
 
     def test_handles_empty_and_partial_results(self):
         empty = build_dashboard({"meta": {"version": "0.0.0"}})
@@ -147,7 +165,7 @@ class TestDashboard(unittest.TestCase):
             out = Path(tmp) / "results"
             out.mkdir()
             (out / "summary.json").write_text(json.dumps({"meta": self.results["meta"]}), encoding="utf-8")
-            for name in ("causal", "or", "prescriptive"):
+            for name in ("causal", "or", "prescriptive", "extended"):
                 (out / f"{name}.json").write_text(json.dumps(self.results[name], default=float), encoding="utf-8")
             loaded = load_results(str(out))
             self.assertEqual(loaded["meta"]["version"], "9.9.9")

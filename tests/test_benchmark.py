@@ -6,6 +6,7 @@ from pathlib import Path
 from causal_or import __version__
 from causal_or.eval import (
     benchmark_causal,
+    benchmark_extended,
     benchmark_or,
     benchmark_prescriptive,
     estimator_registry,
@@ -127,7 +128,7 @@ class TestRunAll(unittest.TestCase):
             self.assertEqual(res["meta"]["version"], __version__)
             self.assertGreater(res["meta"]["runtime_s"], 0.0)
             self.assertIn("timestamp", res["meta"])
-            for name in ("causal.json", "or.json", "prescriptive.json", "summary.json"):
+            for name in ("causal.json", "or.json", "prescriptive.json", "extended.json", "summary.json"):
                 p = out / name
                 self.assertTrue(p.exists(), name)
                 json.loads(p.read_text(encoding="utf-8"))
@@ -135,10 +136,54 @@ class TestRunAll(unittest.TestCase):
             self.assertIn("# causal-or benchmark report", text)
             self.assertIn("## 1. Causal estimators", text)
             self.assertIn("| dataset | estimator |", text)
+            self.assertIn("## 4. Extended studies", text)
+            self.assertIn("forecast-backtest", text)
+            self.assertEqual(len(res["extended"]["rows"]), 20)
             self.assertEqual(text, to_markdown(res))
             # seed reproducibility of metadata structure
             res2 = run_all_benchmarks(seed=0)
             self.assertEqual(res2["meta"]["seed"], 0)
+
+
+class TestExtendedBenchmark(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.res = benchmark_extended(seed=0)
+        cls.by_study = {r["study"]: r for r in cls.res["rows"]}
+
+    def test_all_checks_pass(self):
+        rows = self.res["rows"]
+        self.assertEqual(len(rows), 20)
+        failed = [(r["study"], r["metric"], r["value"]) for r in rows if not r["passed"]]
+        self.assertEqual(failed, [])
+        self.assertEqual(len(self.by_study), 20)
+        for r in rows:
+            for key in ("domain", "study", "metric", "value", "reference", "gap", "passed"):
+                self.assertIn(key, r)
+            self.assertIsInstance(r["passed"], bool)
+
+    def test_domains_and_studies(self):
+        domains = {r["domain"] for r in self.res["rows"]}
+        self.assertEqual(domains, {"causal-extended", "planning", "quality"})
+        for study in ("cox-ph", "rmst-difference", "meta-analysis", "power-calibration", "mediation",
+                      "gps-dose-response", "staggered-did", "forecast-backtest", "wagner-whitin-dp",
+                      "mrp-netting", "bin-packing-exact", "cpm-crashing", "tsp-nn2opt", "vrp-clarke-wright",
+                      "geometric-median", "mdp-value-vs-policy-iteration", "cusum-shift-detection",
+                      "process-capability", "factorial-doe", "crow-amsaa-growth"):
+            self.assertIn(study, self.by_study, study)
+
+    def test_quantitative_quality(self):
+        self.assertLess(self.by_study["cox-ph"]["value"], 0.1)
+        self.assertLess(self.by_study["staggered-did"]["value"], 0.2)
+        self.assertLess(self.by_study["forecast-backtest"]["value"], 0.92)
+        self.assertLess(self.by_study["wagner-whitin-dp"]["value"], 1e-6)
+        self.assertLess(self.by_study["mrp-netting"]["value"], 1e-6)
+        self.assertLess(self.by_study["mdp-value-vs-policy-iteration"]["value"], 1e-6)
+        self.assertLess(self.by_study["tsp-nn2opt"]["value"], 0.1)
+        self.assertLess(self.by_study["crow-amsaa-growth"]["value"], 0.25)
+        self.assertGreater(self.by_study["vrp-clarke-wright"]["value"], 0.3)
+        self.assertLess(self.by_study["rmst-difference"]["value"], 1e-4)
+        json.dumps(self.res)
 
 
 if __name__ == "__main__":

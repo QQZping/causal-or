@@ -12,6 +12,7 @@ from .metrics import (
 )
 from .benchmark import (
     benchmark_causal,
+    benchmark_extended,
     benchmark_or,
     benchmark_prescriptive,
     estimator_registry,
@@ -29,6 +30,7 @@ __all__ = [
     "interval_width",
     "summarize_estimates",
     "benchmark_causal",
+    "benchmark_extended",
     "benchmark_or",
     "benchmark_prescriptive",
     "estimator_registry",
