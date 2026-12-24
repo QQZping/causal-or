@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-24
+
+### Fixed
+- `SyntheticControl` placebo test fitted each pseudo-treated donor using a pool that
+  still contained the truly treated unit. Because the treated series is a synthetic
+  combination of donors, every placebo was reconstructed almost perfectly and its RMSPE
+  ratio collapsed onto the treated unit's ratio (e.g. p = 0.65 for a strong effect).
+  Placebos now use the actual donor columns only: the same data gives p = 0.0 for a real
+  effect and p = 1.0 for a null effect. Added a regression test covering both cases and
+  refreshed benchmark artefacts/dashboard for the new version string.
+
 ## [0.9.0] - 2026-12-24
 
 ### Added
@@ -164,7 +175,8 @@ Note: the subpackage is named `ops` because `or` is a Python keyword.
 - 33 unit tests covering identification, numerical agreement with closed-form OLS and
   statistical consistency on synthetic DGPs.
 
-[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/QQZping/causal-or/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/QQZping/causal-or/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/QQZping/causal-or/releases/tag/v0.9.0
 [0.8.0]: https://github.com/QQZping/causal-or/releases/tag/v0.8.0
 [0.7.0]: https://github.com/QQZping/causal-or/releases/tag/v0.7.0
